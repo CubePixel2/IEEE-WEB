@@ -1,0 +1,21 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "ieee-kerala-hub-cron",
+  "main": "cron-worker.ts",
+  "compatibility_date": "2026-12-20",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "triggers": {
+    "crons": [
+      "0 */12 * * *",
+      "0 4 * * 1"
+    ]
+  },
+  "vars": {
+    "APP_BASE_URL": "https://ieee-kerala-hub.workers.dev"
+  }
+}
