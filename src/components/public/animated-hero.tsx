@@ -85,14 +85,16 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
         className="pointer-events-none absolute -bottom-16 left-[-3rem] h-80 w-80 rounded-full bg-emerald-500/12 blur-3xl dark:bg-emerald-400/12"
       />
 
-      {/* Full-section interactive 3D WebGL scene */}
+      {/* Full-section interactive 3D WebGL scene (unified for mobile & desktop) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden w-full h-full opacity-95 lg:block"
+        className="pointer-events-none absolute inset-x-0 top-12 h-[28rem] w-full opacity-50 sm:top-8 sm:h-[34rem] sm:opacity-65 lg:inset-0 lg:h-full lg:opacity-95"
       >
         <div className="h-full w-full lg:pl-[26%]">
           <HeroScene className="h-full w-full" />
         </div>
+        {/* Soft mobile readability scrim so hero text stays crisp over the 3D core */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/10 via-background/45 to-background lg:hidden" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 pt-24 pb-10 sm:px-6 sm:pt-28 sm:pb-14 lg:px-8 lg:pt-28 lg:pb-16">
@@ -198,16 +200,8 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
             </motion.div>
           </div>
 
-          {/* Right Column: Mobile 3D Scene + Glassmorphism Spotlight Highlights */}
+          {/* Right Column: Glassmorphism Spotlight Highlights */}
           <div className="relative lg:col-span-5">
-            {/* Compact 3D scene on mobile/tablet where the wide background canvas is hidden */}
-            <div
-              aria-hidden="true"
-              className="mx-auto -mb-8 h-48 w-full max-w-xs sm:-mb-12 sm:h-56 sm:max-w-sm lg:hidden"
-            >
-              <HeroScene className="h-full w-full" />
-            </div>
-
             <motion.div
               {...reveal(0.22, 26)}
               style={prefersReducedMotion ? undefined : { y: cardParallaxY }}
