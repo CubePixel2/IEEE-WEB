@@ -109,7 +109,7 @@ export function AboutTeamGrid() {
             >
               <article
                 className={cn(
-                  "liquid-glass-card glow-border group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 sm:p-7 transition-all duration-300",
+                  "liquid-glass-card glow-border group relative flex h-full flex-col overflow-hidden rounded-3xl p-5 sm:p-7 transition-all duration-300",
                   "hover:-translate-y-1 hover:shadow-2xl",
                   member.borderGlow
                 )}
@@ -151,7 +151,7 @@ export function AboutTeamGrid() {
                 <div className="relative flex items-center gap-4">
                   <div
                     className={cn(
-                      "flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-lg font-extrabold tracking-tight text-white shadow-lg ring-4 ring-white/70 transition-transform duration-300 group-hover:scale-105 dark:ring-white/10",
+                      "flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-base sm:text-lg font-extrabold tracking-tight text-white shadow-lg ring-4 ring-white/70 transition-transform duration-300 group-hover:scale-105 dark:ring-white/10",
                       member.avatarGradient
                     )}
                     aria-hidden="true"

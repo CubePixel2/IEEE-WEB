@@ -85,7 +85,7 @@ export function FilterBar({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border bg-card p-4 shadow-xs space-y-4 transition-opacity",
+        "rounded-2xl border border-border bg-card p-3.5 shadow-xs space-y-3.5 transition-opacity sm:p-4 sm:space-y-4",
         isPending && "opacity-75",
         className
       )}
@@ -101,9 +101,9 @@ export function FilterBar({
             type="search"
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
-            placeholder="Search opportunities, colleges, topics, or organizers…"
+            placeholder="Search opportunities, colleges, topics…"
             aria-label="Search opportunities"
-            className="pl-9 pr-20"
+            className="h-11 pl-9 pr-20 sm:h-10"
           />
           {searchValue && (
             <button
@@ -129,7 +129,7 @@ export function FilterBar({
         </form>
 
         {/* Controls */}
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="grid grid-cols-2 items-center gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
           {/* Sort Select */}
           <div className="relative flex items-center">
             <SlidersHorizontal
@@ -142,7 +142,7 @@ export function FilterBar({
               onChange={(e) =>
                 updateParams({ sort: e.target.value === "newest" ? null : e.target.value })
               }
-              className="h-10 appearance-none rounded-lg border border-input bg-card pl-8.5 pr-8 text-sm font-medium text-foreground shadow-xs transition-colors hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+              className="h-10 w-full appearance-none rounded-lg border border-input bg-card pl-8.5 pr-8 text-sm font-medium text-foreground shadow-xs transition-colors hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer sm:w-auto"
             >
               <option value="newest">Newest first</option>
               <option value="deadline">Deadline soon</option>
@@ -155,7 +155,7 @@ export function FilterBar({
           </div>
 
           {/* Upcoming only toggle */}
-          <div className="flex h-10 items-center gap-2.5 rounded-lg border border-input bg-background/60 px-3">
+          <div className="flex h-10 items-center justify-center gap-2 rounded-lg border border-input bg-background/60 px-2.5 sm:justify-start sm:gap-2.5 sm:px-3">
             <Switch
               id="upcoming-only-switch"
               checked={currentUpcoming}
@@ -177,19 +177,19 @@ export function FilterBar({
               variant="ghost"
               size="sm"
               onClick={handleClear}
-              className="h-10 text-muted-foreground hover:text-foreground"
+              className="col-span-2 h-9 text-muted-foreground hover:text-foreground sm:col-span-1 sm:h-10"
             >
               <X className="h-3.5 w-3.5" />
-              Clear
+              Clear filters
             </Button>
           )}
         </div>
       </div>
 
-      {/* Category Pills */}
+      {/* Category Pills — smooth horizontal swipe strip on mobile */}
       {showCategoryPills && categories.length > 0 && (
         <div
-          className="flex flex-wrap items-center gap-2 border-t border-border/70 pt-3"
+          className="no-scrollbar -mx-1 flex flex-nowrap items-center gap-2 overflow-x-auto border-t border-border/70 px-1 pt-3 pb-0.5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
           role="group"
           aria-label="Filter by category"
         >
@@ -197,7 +197,7 @@ export function FilterBar({
             type="button"
             onClick={() => updateParams({ category: null }, "/opportunities")}
             className={cn(
-              "rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
+              "shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer sm:py-1",
               !activeCategorySlug
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground"
@@ -213,7 +213,7 @@ export function FilterBar({
                 type="button"
                 onClick={() => updateParams({ category: cat.slug }, "/opportunities")}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
+                  "inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer sm:py-1",
                   active
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground"

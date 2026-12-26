@@ -59,7 +59,7 @@ export function AnimatedCategoryCards({
 
       <div
         className={cn(
-          "relative z-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3",
+          "no-scrollbar relative z-10 -mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 sm:grid-cols-2 lg:grid-cols-3",
           categories.length >= 5 ? "xl:grid-cols-5" : "lg:grid-cols-4"
         )}
       >
@@ -77,7 +77,7 @@ export function AnimatedCategoryCards({
               data-aos="zoom-in-up"
               data-aos-delay={Math.min(idx * 80, 400)}
               suppressHydrationWarning
-              className="h-full"
+              className="h-full w-[82vw] max-w-[290px] shrink-0 snap-start sm:w-auto sm:max-w-none"
             >
               <TiltCard3D
                 maxTilt={9}
@@ -87,7 +87,7 @@ export function AnimatedCategoryCards({
                 <Link
                   href={`/category/${cat.slug}`}
                   className={cn(
-                    "liquid-glass-card glow-border group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-5 transition-all duration-300",
+                    "liquid-glass-card glow-border group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-4 sm:p-5 transition-all duration-300",
                     "hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                     borderGlow
                   )}
@@ -171,6 +171,9 @@ export function AnimatedCategoryCards({
           );
         })}
       </div>
+      <p className="mt-2 text-center text-[11px] font-medium text-muted-foreground sm:hidden">
+        Swipe to explore all {categories.length} tracks →
+      </p>
     </div>
   );
 }

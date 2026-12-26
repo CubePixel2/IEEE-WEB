@@ -74,7 +74,7 @@ export default async function HomePage() {
         <AnimatedHero featured={featured} stats={stats} />
 
         {/* Interactive 3D Category Track Cards */}
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-16 lg:px-8">
           <div
             data-aos="fade-right"
             suppressHydrationWarning
@@ -106,7 +106,7 @@ export default async function HomePage() {
 
         {/* Featured Opportunities */}
         {featuredGrid.length > 0 && (
-          <section className="border-y border-border/70 bg-muted/35 py-16">
+          <section className="border-y border-border/70 bg-muted/35 py-11 sm:py-16">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div
                 data-aos="fade-up"
@@ -147,7 +147,7 @@ export default async function HomePage() {
         )}
 
         {/* How It Works */}
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-16 lg:px-8">
           <div data-aos="fade-up" suppressHydrationWarning className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold uppercase tracking-wider text-primary">
               Trust &amp; Curation Pipeline
@@ -161,7 +161,7 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-6 md:grid-cols-3">
             {WORKFLOW_STEPS.map((item, idx) => {
               const Icon = item.icon;
               return (
@@ -172,7 +172,7 @@ export default async function HomePage() {
                   suppressHydrationWarning
                   className="h-full"
                 >
-                  <div className="liquid-glass-card glow-border group relative h-full rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                  <div className="liquid-glass-card glow-border group relative h-full rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-6">
                     <div className="flex items-center justify-between">
                       <div
                         className={cn(
@@ -200,7 +200,7 @@ export default async function HomePage() {
         </section>
 
         {/* Latest Opportunities */}
-        <section className="border-t border-border/70 bg-muted/25 py-16">
+        <section className="border-t border-border/70 bg-muted/25 py-11 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div
               data-aos="fade-up"
@@ -266,14 +266,14 @@ export default async function HomePage() {
         </section>
 
         {/* Newsletter Subscription Band */}
-        <section id="newsletter" className="scroll-mt-20 border-t border-border py-16 sm:py-20">
+        <section id="newsletter" className="scroll-mt-20 border-t border-border py-12 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div
               data-aos="zoom-in"
               suppressHydrationWarning
-              className="liquid-glass-card glow-border relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#00629B]/[0.08] via-card/60 to-teal-500/[0.08] p-6 shadow-lg sm:p-10 lg:p-12 dark:from-sky-500/[0.12] dark:via-card/55 dark:to-teal-500/[0.08]"
+              className="liquid-glass-card glow-border relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#00629B]/[0.08] via-card/60 to-teal-500/[0.08] p-5 shadow-lg sm:p-10 lg:p-12 dark:from-sky-500/[0.12] dark:via-card/55 dark:to-teal-500/[0.08]"
             >
-              <div className="grid items-center gap-10 lg:grid-cols-12">
+              <div className="grid items-center gap-7 sm:gap-10 lg:grid-cols-12">
                 <div
                   data-aos="fade-right"
                   data-aos-delay={80}
@@ -315,7 +315,7 @@ export default async function HomePage() {
                   suppressHydrationWarning
                   className="lg:col-span-6"
                 >
-                  <div className="liquid-glass-card rounded-2xl p-6 shadow-md">
+                  <div className="liquid-glass-card rounded-2xl p-4 shadow-md sm:p-6">
                     <NewsletterForm />
                   </div>
                 </div>

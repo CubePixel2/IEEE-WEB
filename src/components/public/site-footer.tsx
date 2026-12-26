@@ -21,10 +21,10 @@ const QUICK_LINKS = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-card/70">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-4 pt-10 pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+5rem))] sm:px-6 sm:pt-14 sm:pb-14 lg:px-8">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           {/* Brand & Ecosystem Note */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="col-span-2 lg:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#00629B] text-white dark:bg-sky-500 dark:text-[#051324]">
                 <svg
@@ -69,7 +69,7 @@ export function SiteFooter() {
           </div>
 
           {/* Categories */}
-          <div className="lg:col-span-3 space-y-3">
+          <div className="col-span-1 lg:col-span-3 space-y-3">
             <h3 className="font-display text-xs font-semibold uppercase tracking-wider text-foreground">
               Core Tracks
             </h3>
@@ -88,7 +88,7 @@ export function SiteFooter() {
           </div>
 
           {/* Quick Links */}
-          <div className="lg:col-span-2 space-y-3">
+          <div className="col-span-1 lg:col-span-2 space-y-3">
             <h3 className="font-display text-xs font-semibold uppercase tracking-wider text-foreground">
               Explore
             </h3>
@@ -107,7 +107,7 @@ export function SiteFooter() {
           </div>
 
           {/* Newsletter & Admin CTA */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="col-span-2 lg:col-span-3 space-y-4">
             <h3 className="font-display text-xs font-semibold uppercase tracking-wider text-foreground">
               Never Miss a Deadline
             </h3>

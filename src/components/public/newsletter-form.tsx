@@ -162,35 +162,35 @@ export function NewsletterForm({ variant = "default", className }: NewsletterFor
       </div>
 
       {/* WhatsApp upcoming opt-in */}
-      <div className="rounded-xl border border-border bg-muted/45 p-3.5">
-        <div className="flex items-start gap-2.5">
+      <div className="rounded-xl border border-border bg-muted/45 p-3.5 space-y-2">
+        <div className="flex items-center gap-2.5">
           <input
             id={`${formId}-whatsapp-opt`}
             type="checkbox"
             checked={whatsappOptIn}
             onChange={(e) => setWhatsappOptIn(e.target.checked)}
             disabled={submitting}
-            className="mt-0.5 h-4 w-4 rounded border-input accent-primary cursor-pointer"
+            className="h-4 w-4 shrink-0 rounded border-input accent-primary cursor-pointer"
           />
-          <div className="flex-1 space-y-1">
-            <label
-              htmlFor={`${formId}-whatsapp-opt`}
-              className="flex flex-wrap items-center gap-2 text-sm font-medium text-foreground cursor-pointer"
-            >
-              <MessageSquare className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-              Notify me for WhatsApp alerts
-              <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
-                Coming soon
-              </span>
-            </label>
-            <p className="text-xs text-muted-foreground">
-              Coming soon: instant WhatsApp alerts for closing-soon scholarships and major IEEE Kerala calls.
-            </p>
-          </div>
+          <label
+            htmlFor={`${formId}-whatsapp-opt`}
+            className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-foreground cursor-pointer"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <MessageSquare className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+              WhatsApp alerts
+            </span>
+            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
+              Coming soon
+            </span>
+          </label>
         </div>
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          Get notified when instant WhatsApp alerts launch for closing-soon scholarships and major IEEE Kerala calls.
+        </p>
 
         {whatsappOptIn && (
-          <div className="mt-3 pl-6 space-y-1.5">
+          <div className="pt-1 space-y-1.5">
             <Label htmlFor={`${formId}-phone`} className="text-xs">
               WhatsApp number <span className="font-normal text-muted-foreground">(with country code)</span>
             </Label>

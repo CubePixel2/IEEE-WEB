@@ -82,9 +82,14 @@ export function InstinctAssistant({
     );
   }
 
-  // Floating widget (bottom-right of all public & dashboard pages)
+  // Floating widget (bottom-right of all public & dashboard pages, safe-area aware)
   return (
-    <div className={cn("fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3", className)}>
+    <div
+      className={cn(
+        "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:right-5",
+        className
+      )}
+    >
       <AnimatePresence>
         {open && (
           <motion.div
@@ -95,7 +100,7 @@ export function InstinctAssistant({
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
             role="dialog"
             aria-label="IEEE CHAT BOT"
-            className="w-[min(24.5rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
+            className="w-[calc(100vw-2rem)] max-w-[24.5rem] overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-[#00629B] to-sky-600 px-4 py-3 text-white dark:from-sky-600 dark:to-cyan-600">
@@ -139,7 +144,7 @@ export function InstinctAssistant({
               placeholder={preset.placeholder}
               welcome={{ title: welcomeTitle, starters }}
               compact
-              className="h-[min(460px,calc(100vh-11rem))] rounded-none border-0"
+              className="h-[min(460px,calc(100dvh-10rem))] rounded-none border-0"
             />
           </motion.div>
         )}
@@ -164,7 +169,7 @@ export function InstinctAssistant({
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Close IEEE CHAT BOT" : "Open IEEE CHAT BOT"}
-          className="relative h-14 gap-2 rounded-full bg-gradient-to-r from-[#00629B] to-sky-600 px-5 text-white shadow-xl hover:opacity-95 dark:from-sky-500 dark:to-cyan-500 dark:text-slate-950"
+          className="relative h-12 w-12 gap-2 rounded-full bg-gradient-to-r from-[#00629B] to-sky-600 p-0 text-white shadow-xl hover:opacity-95 sm:h-14 sm:w-auto sm:px-5 dark:from-sky-500 dark:to-cyan-500 dark:text-slate-950"
         >
           {open ? (
             <X className="h-5 w-5" />

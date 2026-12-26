@@ -77,7 +77,7 @@ export function OpportunityCard({ opportunity, className }: OpportunityCardProps
       <Link
         href={`/opportunities/${opportunity.slug}`}
         className={cn(
-          "liquid-glass-card glow-border group relative flex h-full flex-col rounded-2xl p-5 transition-[border-color,box-shadow,transform] duration-300",
+          "liquid-glass-card glow-border group relative flex h-full flex-col rounded-2xl p-4 transition-[border-color,box-shadow,transform] duration-300 sm:p-5",
           "hover:border-primary/40 hover:shadow-xl hover:shadow-primary/15",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         )}
@@ -122,7 +122,7 @@ export function OpportunityCard({ opportunity, className }: OpportunityCardProps
 
       {/* Title & Summary */}
       <div className="mt-4 flex-1">
-        <h3 className="font-display text-lg font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary line-clamp-2">
+        <h3 className="font-display text-base font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary line-clamp-2 sm:text-lg">
           {opportunity.title}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-2">
@@ -155,13 +155,16 @@ export function OpportunityCard({ opportunity, className }: OpportunityCardProps
       </div>
 
       {/* Tags & Footer CTA */}
-      <div className="mt-4 flex items-center justify-between gap-3 border-t border-border/70 pt-3.5">
-        <div className="flex flex-wrap items-center gap-1.5 overflow-hidden">
+      <div className="mt-4 flex items-center justify-between gap-2 border-t border-border/70 pt-3.5 sm:gap-3">
+        <div className="flex min-w-0 flex-nowrap items-center gap-1.5 overflow-hidden sm:flex-wrap">
           {visibleTags.length > 0 ? (
-            visibleTags.map((tag) => (
+            visibleTags.map((tag, idx) => (
               <span
                 key={tag}
-                className="rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground"
+                className={cn(
+                  "truncate rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground",
+                  idx >= 2 && "hidden sm:inline-flex"
+                )}
               >
                 #{tag}
               </span>

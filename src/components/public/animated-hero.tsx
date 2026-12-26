@@ -95,24 +95,24 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
         </div>
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-14 lg:px-8 lg:pt-28 lg:pb-16">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
+      <div className="relative mx-auto max-w-7xl px-4 pt-24 pb-10 sm:px-6 sm:pt-28 sm:pb-14 lg:px-8 lg:pt-28 lg:pb-16">
+        <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Copy */}
-          <div className="space-y-7 lg:col-span-7">
+          <div className="space-y-5 sm:space-y-7 lg:col-span-7">
             <motion.div {...reveal(0, 12)}>
-              <div className="inline-flex animate-float-slow items-center gap-2 rounded-full liquid-glass px-3.5 py-1.5 text-xs font-semibold text-primary">
-                <span className="relative flex h-2 w-2" aria-hidden="true">
+              <div className="inline-flex max-w-full animate-float-slow items-center gap-2 rounded-full liquid-glass px-3 py-1.5 text-[11px] font-semibold text-primary sm:px-3.5 sm:text-xs">
+                <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                 </span>
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                Built for Kerala&apos;s IEEE &amp; Engineering Students
+                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="truncate">Built for Kerala&apos;s IEEE &amp; Engineering Students</span>
               </div>
             </motion.div>
 
             <motion.h1
               {...reveal(0.08, 22)}
-              className="font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem] lg:leading-[1.07]"
+              className="font-display text-[2rem] font-extrabold leading-[1.12] tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem] lg:leading-[1.07]"
             >
               Every verified{" "}
               <span className="bg-gradient-to-r from-[#00629B] via-sky-500 to-emerald-500 bg-clip-text text-transparent dark:from-sky-300 dark:via-cyan-400 dark:to-emerald-400">
@@ -133,12 +133,12 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
             {/* Primary CTAs */}
             <motion.div
               {...reveal(0.24, 16)}
-              className="flex flex-wrap items-center gap-3 pt-1"
+              className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center"
             >
               <Button
                 asChild
                 size="lg"
-                className="group bg-[#00629B] text-white shadow-md shadow-[#00629B]/20 hover:bg-[#004f7c] dark:bg-sky-500 dark:text-[#051324] dark:shadow-sky-500/20 dark:hover:bg-sky-400"
+                className="group h-11 w-full bg-[#00629B] text-white shadow-md shadow-[#00629B]/20 hover:bg-[#004f7c] sm:w-auto dark:bg-sky-500 dark:text-[#051324] dark:shadow-sky-500/20 dark:hover:bg-sky-400"
               >
                 <Link href="/opportunities">
                   Browse Opportunities
@@ -149,7 +149,7 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
                 asChild
                 variant="outline"
                 size="lg"
-                className="bg-card/85 backdrop-blur-sm hover:bg-secondary/90"
+                className="h-11 w-full bg-card/85 backdrop-blur-sm hover:bg-secondary/90 sm:w-auto"
               >
                 <Link href="#newsletter">
                   <Mail className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
@@ -161,7 +161,7 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
             {/* Animated Stats Bar */}
             <motion.div
               {...reveal(0.32, 16)}
-              className="flex flex-wrap items-center gap-6 border-t border-border/80 pt-6"
+              className="grid grid-cols-2 gap-4 border-t border-border/80 pt-5 sm:flex sm:flex-wrap sm:items-center sm:gap-6 sm:pt-6"
             >
               <div>
                 <p className="font-display text-2xl font-bold text-foreground sm:text-3xl">
@@ -171,7 +171,7 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
                   Verified Opportunities
                 </p>
               </div>
-              <div className="h-9 w-px bg-border" aria-hidden="true" />
+              <div className="hidden h-9 w-px bg-border sm:block" aria-hidden="true" />
               <div>
                 <p className="font-display text-2xl font-bold text-foreground sm:text-3xl">
                   <AnimatedCounter value={stats.categoriesCount} />
@@ -180,8 +180,8 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
                   Core Student Tracks
                 </p>
               </div>
-              <div className="h-9 w-px bg-border" aria-hidden="true" />
-              <div className="flex items-center gap-2.5 rounded-xl border border-emerald-200/80 bg-emerald-50/85 px-3.5 py-2 shadow-xs backdrop-blur-xs dark:border-emerald-800/60 dark:bg-emerald-950/55">
+              <div className="hidden h-9 w-px bg-border sm:block" aria-hidden="true" />
+              <div className="col-span-2 flex items-center gap-2.5 rounded-xl border border-emerald-200/80 bg-emerald-50/85 px-3.5 py-2.5 shadow-xs backdrop-blur-xs sm:col-span-1 sm:py-2 dark:border-emerald-800/60 dark:bg-emerald-950/55">
                 <CheckCircle2
                   className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
                   aria-hidden="true"
@@ -203,7 +203,7 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
             {/* Compact 3D scene on mobile/tablet where the wide background canvas is hidden */}
             <div
               aria-hidden="true"
-              className="mx-auto -mb-14 h-56 w-full max-w-sm lg:hidden"
+              className="mx-auto -mb-8 h-48 w-full max-w-xs sm:-mb-12 sm:h-56 sm:max-w-sm lg:hidden"
             >
               <HeroScene className="h-full w-full" />
             </div>
@@ -211,7 +211,7 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
             <motion.div
               {...reveal(0.22, 26)}
               style={prefersReducedMotion ? undefined : { y: cardParallaxY }}
-              className="liquid-glass-card glow-border relative overflow-hidden rounded-3xl p-5"
+              className="liquid-glass-card glow-border relative overflow-hidden rounded-3xl p-4 sm:p-5"
             >
               {/* Subtle top electric accent line */}
               <div
@@ -260,7 +260,7 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
                         <Link
                           href={`/opportunities/${item.slug}`}
                           className={cn(
-                            "group block rounded-2xl border border-border/80 bg-background/85 p-4 transition-colors duration-200 hover:border-primary/45 hover:bg-card hover:shadow-md hover:shadow-primary/5",
+                            "group block rounded-2xl border border-border/80 bg-background/85 p-3.5 transition-colors duration-200 hover:border-primary/45 hover:bg-card hover:shadow-md hover:shadow-primary/5 sm:p-4",
                             idx === 0 && "border-primary/35 bg-card/95 shadow-xs"
                           )}
                         >

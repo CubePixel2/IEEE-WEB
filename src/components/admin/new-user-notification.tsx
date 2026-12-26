@@ -156,7 +156,7 @@ export function NewUserNotification({ actorRole }: NewUserNotificationProps) {
       <button
         type="button"
         onClick={() => setDismissed(false)}
-        className="liquid-glass-cta fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold text-white shadow-xl transition-transform hover:scale-105 cursor-pointer dark:text-[#051324]"
+        className="liquid-glass-cta fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-50 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold text-white shadow-xl transition-transform hover:scale-105 cursor-pointer sm:bottom-5 sm:right-5 dark:text-[#051324]"
       >
         <Bell className="h-4 w-4" />
         {queue.length} New {queue.length === 1 ? "Account" : "Accounts"} to Review
@@ -176,7 +176,7 @@ export function NewUserNotification({ actorRole }: NewUserNotificationProps) {
         transition={{ duration: 0.25, ease: "easeOut" }}
         role="dialog"
         aria-label="New account role assignment notification"
-        className="liquid-glass-modal fixed bottom-5 right-5 z-50 w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-primary/25 p-5 shadow-2xl"
+        className="liquid-glass-modal fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-50 w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-primary/25 p-5 shadow-2xl sm:bottom-5 sm:right-5"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">

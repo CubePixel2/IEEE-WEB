@@ -93,15 +93,15 @@ export function SiteHeader() {
         {/* Brand */}
         <Link
           href="/"
-          className="relative z-10 flex shrink-0 items-center gap-2.5 rounded-full pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="relative z-10 flex min-w-0 shrink items-center gap-2 rounded-full pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:shrink-0 sm:gap-2.5"
           aria-label="IEEE Kerala Hub Home"
         >
           <IeeeLogoMark className="h-8 w-8 sm:h-9 sm:w-9 shadow-sm rounded-[9px]" />
-          <div className="flex flex-col leading-none">
-            <span className="font-display text-[14px] sm:text-[15px] font-bold tracking-tight text-foreground">
+          <div className="flex min-w-0 flex-col leading-none">
+            <span className="truncate font-display text-[14px] sm:text-[15px] font-bold tracking-tight text-foreground">
               IEEE Kerala Hub
             </span>
-            <span className="mt-0.5 text-[10.5px] sm:text-[11px] font-medium text-muted-foreground">
+            <span className="mt-0.5 truncate text-[10.5px] sm:text-[11px] font-medium text-muted-foreground">
               Opportunity &amp; Info Portal
             </span>
           </div>

@@ -17,7 +17,7 @@
   },
   "vars": {
     "NEXT_PUBLIC_SUPABASE_URL": "https://khlahuzbnoutsjllpuxt.supabase.co",
-    "NEXT_PUBLIC_SITE_URL": "https://ieee-kerala-hub.workers.dev",
+    "NEXT_PUBLIC_SITE_URL": "https://ieee-web.foggstar.workers.dev",
     "GEMINI_MODEL": "gemini-2.5-flash"
   }
 }
