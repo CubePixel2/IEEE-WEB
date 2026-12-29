@@ -107,8 +107,11 @@ export function SiteHeader() {
           </div>
         </Link>
 
-        {/* Desktop Nav */}
-        <nav aria-label="Main navigation" className="relative z-10 hidden items-center gap-0.5 xl:flex">
+        {/* Desktop Floating Liquid Glass Capsule Nav */}
+        <nav
+          aria-label="Main navigation"
+          className="liquid-glass-capsule relative z-10 hidden items-center gap-0.5 rounded-full p-1 xl:flex"
+        >
           {NAV_LINKS.map((link) => {
             const active = isLinkActive(pathname, link.href);
             return (
@@ -117,9 +120,9 @@ export function SiteHeader() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors whitespace-nowrap",
+                  "relative rounded-full px-2.5 py-1.5 text-[12.5px] font-medium transition-colors whitespace-nowrap 2xl:px-3 2xl:text-[13px]",
                   active
-                    ? "text-[#004f7c] dark:text-sky-200 font-semibold"
+                    ? "text-[#004c78] dark:text-sky-100 font-semibold"
                     : "text-foreground/75 hover:text-foreground"
                 )}
               >
@@ -129,9 +132,9 @@ export function SiteHeader() {
                     transition={
                       prefersReducedMotion
                         ? { duration: 0 }
-                        : { type: "spring", stiffness: 420, damping: 32 }
+                        : { type: "spring", stiffness: 420, damping: 28, mass: 0.72 }
                     }
-                    className="liquid-glass-pill pointer-events-none absolute inset-0 -z-10 rounded-full"
+                    className="liquid-glass-indicator pointer-events-none absolute inset-0 -z-10 rounded-full"
                     aria-hidden="true"
                   />
                 )}
@@ -141,10 +144,10 @@ export function SiteHeader() {
           })}
         </nav>
 
-        {/* Compact Tablet Nav */}
+        {/* Compact Tablet Liquid Glass Capsule Nav */}
         <nav
           aria-label="Primary navigation"
-          className="relative z-10 hidden items-center gap-0.5 md:flex xl:hidden"
+          className="liquid-glass-capsule relative z-10 hidden items-center gap-0.5 rounded-full p-1 md:flex xl:hidden"
         >
           {NAV_LINKS.slice(0, 2)
             .concat(NAV_LINKS.slice(-1))
@@ -156,12 +159,24 @@ export function SiteHeader() {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative rounded-full px-3 py-1.5 text-sm font-medium transition-colors whitespace-nowrap",
+                    "relative rounded-full px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap",
                     active
-                      ? "liquid-glass-pill text-[#004f7c] dark:text-sky-200 font-semibold"
+                      ? "text-[#004c78] dark:text-sky-100 font-semibold"
                       : "text-foreground/75 hover:text-foreground"
                   )}
                 >
+                  {active && (
+                    <motion.span
+                      layoutId="tablet-liquid-pill"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 420, damping: 28, mass: 0.72 }
+                      }
+                      className="liquid-glass-indicator pointer-events-none absolute inset-0 -z-10 rounded-full"
+                      aria-hidden="true"
+                    />
+                  )}
                   {link.label}
                 </Link>
               );

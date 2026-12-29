@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, X, Maximize2, MessageSquareText } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -34,6 +35,13 @@ export function InstinctAssistant({
   className,
 }: InstinctAssistantProps) {
   const [open, setOpen] = React.useState(false);
+  const pathname = usePathname();
+  const hasBottomTabBar =
+    !pathname.startsWith("/admin") &&
+    !pathname.startsWith("/dev") &&
+    !pathname.startsWith("/portal") &&
+    !pathname.startsWith("/login") &&
+    !pathname.startsWith("/signup");
 
   const preset = ROLE_ASSISTANT_PRESETS[roleScope] ?? ROLE_ASSISTANT_PRESETS.public;
   const resolvedAgent =
@@ -82,11 +90,14 @@ export function InstinctAssistant({
     );
   }
 
-  // Floating widget (bottom-right of all public & dashboard pages, safe-area aware)
+  // Floating widget (positioned cleanly above the mobile Liquid Glass tab bar when visible)
   return (
     <div
       className={cn(
-        "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:right-5",
+        "fixed right-[max(1rem,env(safe-area-inset-right))] z-50 flex flex-col items-end gap-3 sm:right-5",
+        hasBottomTabBar
+          ? "bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+4.75rem)] xl:bottom-5"
+          : "bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-5",
         className
       )}
     >

@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "sonner";
 import { GlobalAiWidget } from "@/components/ai/global-ai-widget";
 import { AosProvider } from "@/components/motion/aos-provider";
+import { LiquidGlassTabBar } from "@/components/public/liquid-glass-tab-bar";
 import "./globals.css";
 
 const inter = Inter({
@@ -85,6 +86,7 @@ export default function RootLayout({
         </a>
         {children}
         <AosProvider />
+        <LiquidGlassTabBar />
         <GlobalAiWidget />
         <Toaster richColors position="bottom-right" closeButton />
       </body>
