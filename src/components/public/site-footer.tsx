@@ -12,6 +12,7 @@ const CATEGORY_LINKS = [
 const QUICK_LINKS = [
   { href: "/", label: "Home" },
   { href: "/opportunities", label: "Browse All Opportunities" },
+  { href: "/saved", label: "Saved Opportunities" },
   { href: "/opportunities?upcoming=true", label: "Upcoming Deadlines" },
   { href: "/opportunities?sort=popular", label: "Most Viewed" },
   { href: "/newsletter", label: "Weekly Digest" },

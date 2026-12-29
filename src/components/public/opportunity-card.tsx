@@ -6,11 +6,13 @@ import { Calendar, Clock, MapPin, Building2, Star, ArrowUpRight } from "lucide-r
 import { cn, formatDate, daysUntil } from "@/lib/utils";
 import { CATEGORY_STYLE_MAP, type Opportunity } from "@/types/database";
 import { CategoryIcon } from "@/components/category-icon";
+import { BookmarkButton } from "@/components/public/bookmark-button";
 import { Badge } from "@/components/ui/badge";
 
 interface OpportunityCardProps {
   opportunity: Opportunity;
   className?: string;
+  onBookmarkChange?: (opportunityId: string, saved: boolean) => void;
 }
 
 function getDeadlineBadge(deadline: string | null) {
@@ -53,7 +55,7 @@ function getDeadlineBadge(deadline: string | null) {
   };
 }
 
-export function OpportunityCard({ opportunity, className }: OpportunityCardProps) {
+export function OpportunityCard({ opportunity, className, onBookmarkChange }: OpportunityCardProps) {
   const prefersReducedMotion = useReducedMotion();
   const cat = opportunity.categories;
   const catStyle = (cat?.slug && CATEGORY_STYLE_MAP[cat.slug]) || {
@@ -83,20 +85,20 @@ export function OpportunityCard({ opportunity, className }: OpportunityCardProps
         )}
       >
       {/* Top badges row */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span
-          className={cn(
-            "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium",
-            catStyle.badgeBg,
-            catStyle.badgeText,
-            catStyle.ring
-          )}
-        >
-          <CategoryIcon name={cat?.icon} className="h-3.5 w-3.5" />
-          {catStyle.shortLabel}
-        </span>
+      <div className="flex items-start justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+          <span
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium",
+              catStyle.badgeBg,
+              catStyle.badgeText,
+              catStyle.ring
+            )}
+          >
+            <CategoryIcon name={cat?.icon} className="h-3.5 w-3.5" />
+            {catStyle.shortLabel}
+          </span>
 
-        <div className="flex flex-wrap items-center gap-1.5">
           {opportunity.is_featured && (
             <Badge
               variant="outline"
@@ -118,6 +120,15 @@ export function OpportunityCard({ opportunity, className }: OpportunityCardProps
             </span>
           )}
         </div>
+
+        <BookmarkButton
+          opportunityId={opportunity.id}
+          opportunityTitle={opportunity.title}
+          variant="icon"
+          onChange={
+            onBookmarkChange ? (saved) => onBookmarkChange(opportunity.id, saved) : undefined
+          }
+        />
       </div>
 
       {/* Title & Summary */}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
+  Bookmark,
   ChevronDown,
   CreditCard,
   Loader2,
@@ -138,6 +139,12 @@ export function HeaderAuthMenu({ mobile = false, onNavigate }: { mobile?: boolea
           </div>
         </div>
         <Button asChild variant="outline" size="sm" className="w-full justify-start" onClick={onNavigate}>
+          <Link href="/saved">
+            <Bookmark className="h-4 w-4" />
+            Saved Opportunities
+          </Link>
+        </Button>
+        <Button asChild variant="outline" size="sm" className="w-full justify-start" onClick={onNavigate}>
           <Link href="/subscription">
             <CreditCard className="h-4 w-4" />
             Subscription
@@ -231,6 +238,12 @@ export function HeaderAuthMenu({ mobile = false, onNavigate }: { mobile?: boolea
             <p className="truncate text-xs text-muted-foreground">{user.email}</p>
           </DropdownMenuPrimitive.Label>
           <DropdownMenuPrimitive.Separator className="my-1 h-px bg-border/70" />
+          <DropdownMenuPrimitive.Item asChild>
+            <Link href="/saved" className={menuItemClass}>
+              <Bookmark className="h-4 w-4 text-muted-foreground" />
+              Saved Opportunities
+            </Link>
+          </DropdownMenuPrimitive.Item>
           <DropdownMenuPrimitive.Item asChild>
             <Link href="/subscription" className={menuItemClass}>
               <CreditCard className="h-4 w-4 text-muted-foreground" />

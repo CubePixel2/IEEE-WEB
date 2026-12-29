@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "sonner";
 import { GlobalAiWidget } from "@/components/ai/global-ai-widget";
 import { AosProvider } from "@/components/motion/aos-provider";
+import { BookmarksProvider } from "@/components/public/bookmarks-provider";
 import { LiquidGlassTabBar } from "@/components/public/liquid-glass-tab-bar";
 import "./globals.css";
 
@@ -84,10 +85,12 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        {children}
-        <AosProvider />
-        <LiquidGlassTabBar />
-        <GlobalAiWidget />
+        <BookmarksProvider>
+          {children}
+          <AosProvider />
+          <LiquidGlassTabBar />
+          <GlobalAiWidget />
+        </BookmarksProvider>
         <Toaster richColors position="bottom-right" closeButton />
       </body>
     </html>

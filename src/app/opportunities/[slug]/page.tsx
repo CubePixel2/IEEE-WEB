@@ -23,6 +23,7 @@ import { SiteHeader } from "@/components/public/site-header";
 import { SiteFooter } from "@/components/public/site-footer";
 import { OpportunityCard } from "@/components/public/opportunity-card";
 import { CopyLinkButton } from "@/components/public/copy-link-button";
+import { BookmarkButton } from "@/components/public/bookmark-button";
 import { ContentLockOverlay } from "@/components/public/content-lock-overlay";
 import { NewsletterForm } from "@/components/public/newsletter-form";
 import { CategoryIcon } from "@/components/category-icon";
@@ -249,6 +250,11 @@ export default async function OpportunityDetailPage({
                   </Link>
                 </Button>
               ) : null}
+              <BookmarkButton
+                opportunityId={opp.id}
+                opportunityTitle={opp.title}
+                variant="button"
+              />
               <CopyLinkButton title={opp.title} />
               <Button asChild variant="ghost" size="sm" className="text-muted-foreground">
                 <Link href={cat ? `/category/${cat.slug}` : "/opportunities"}>

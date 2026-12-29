@@ -216,7 +216,7 @@ export function TiltCard3D({
   };
 
   if (prefersReducedMotion) {
-    return <div className={cn("relative", className)}>{children}</div>;
+    return <div className={cn("relative h-full", className)}>{children}</div>;
   }
 
   return (

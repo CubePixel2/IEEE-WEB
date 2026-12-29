@@ -68,7 +68,7 @@ export function AnimatedCategoryCards({
 
       <div
         className={cn(
-          "no-scrollbar relative z-10 -mx-4 flex snap-x snap-mandatory scroll-pl-4 gap-3.5 overflow-x-auto px-4 py-2 sm:mx-0 sm:grid sm:gap-5 sm:overflow-visible sm:px-0 sm:py-0 sm:grid-cols-2 lg:grid-cols-3",
+          "no-scrollbar relative z-10 -mx-4 grid grid-flow-col auto-cols-[minmax(250px,78vw)] items-stretch gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-pl-4 px-4 py-2 sm:mx-0 sm:grid-flow-row sm:auto-cols-auto sm:gap-5 sm:overflow-visible sm:px-0 sm:py-0 sm:grid-cols-2 lg:grid-cols-3",
           categories.length >= 5 ? "xl:grid-cols-5" : "lg:grid-cols-4"
         )}
       >
@@ -86,17 +86,17 @@ export function AnimatedCategoryCards({
               data-aos="zoom-in-up"
               data-aos-delay={Math.min(idx * 80, 400)}
               suppressHydrationWarning
-              className="mobile-carousel-visible h-full w-[78vw] max-w-[280px] shrink-0 snap-start sm:w-auto sm:max-w-none"
+              className="mobile-carousel-visible flex h-full snap-start flex-col"
             >
               <TiltCard3D
                 maxTilt={9}
                 glareColor={glareColor}
-                className="rounded-2xl"
+                className="h-full rounded-2xl"
               >
                 <Link
                   href={`/category/${cat.slug}`}
                   className={cn(
-                    "liquid-glass-card glow-border group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-4 sm:p-5 transition-all duration-300",
+                    "liquid-glass-card glow-border group relative flex h-full min-h-[236px] flex-col justify-between overflow-hidden rounded-2xl p-4 sm:min-h-[250px] sm:p-5 transition-all duration-300",
                     "hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                     borderGlow
                   )}
