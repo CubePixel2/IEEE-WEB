@@ -23,6 +23,7 @@ import {
   Terminal,
   Bot,
   Settings,
+  CreditCard,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { ROLE_DEFINITIONS } from "@/lib/rbac";
@@ -71,6 +72,7 @@ export function AdminShell({ user, pendingCount, children }: AdminShellProps) {
     { label: "Data Sources", href: "/admin/sources", icon: Globe },
     { label: "Subscribers", href: "/admin/subscribers", icon: Users },
     { label: "Users & Roles", href: "/admin/users", icon: UserCog },
+    { label: "Payments", href: "/admin/payments", icon: CreditCard },
     { label: "AI Pipeline & Digest", href: "/admin/pipeline", icon: Sparkles },
     { label: "AI Assistant", href: "/ai-assistant", icon: Bot },
     { label: "AI Settings", href: "/admin/settings/ai", icon: Settings },

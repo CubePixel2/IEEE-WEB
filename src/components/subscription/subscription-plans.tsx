@@ -4,11 +4,9 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { toast } from "sonner";
 import {
   CheckCircle2,
   Crown,
-  Loader2,
   ShieldCheck,
   Sparkles,
   ArrowRight,
@@ -16,6 +14,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SUBSCRIPTION_PLANS, type SubscriptionPlan } from "@/lib/subscription-plans";
+import { PaymentModal } from "@/components/subscription/payment-modal";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -42,37 +41,18 @@ export function SubscriptionPlans({
   nextPath,
 }: SubscriptionPlansProps) {
   const router = useRouter();
-  const [loadingPlan, setLoadingPlan] = React.useState<string | null>(null);
+  const [selectedPlan, setSelectedPlan] = React.useState<SubscriptionPlan | null>(null);
   const safeNext = getSafeNextPath(nextPath);
 
-  const handleSubscribe = async (plan: SubscriptionPlan) => {
+  const handleSubscribe = (plan: SubscriptionPlan) => {
     if (!authenticated) {
-      router.push(`/login?next=${encodeURIComponent(`/subscription?next=${encodeURIComponent(safeNext)}`)}`);
+      router.push(
+        `/login?next=${encodeURIComponent(`/subscription?next=${encodeURIComponent(safeNext)}`)}`
+      );
       return;
     }
 
-    setLoadingPlan(plan.id);
-    try {
-      const res = await fetch("/api/subscription/activate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ planId: plan.id }),
-      });
-
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(data?.error || "Could not activate subscription.");
-      }
-
-      toast.success(data?.message || `${plan.name} activated! Content unlocked.`);
-      router.refresh();
-      // Unlock and return user immediately to the content they wanted to read
-      router.push(safeNext);
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Subscription activation failed.");
-    } finally {
-      setLoadingPlan(null);
-    }
+    setSelectedPlan(plan);
   };
 
   if (isFreeAccess) {
@@ -107,10 +87,9 @@ export function SubscriptionPlans({
   }
 
   return (
-    <div className="grid gap-6 md:grid-cols-3">
-      {SUBSCRIPTION_PLANS.map((plan, idx) => {
-        const isBusy = loadingPlan === plan.id;
-        return (
+    <>
+      <div className="grid gap-6 md:grid-cols-3">
+        {SUBSCRIPTION_PLANS.map((plan, idx) => (
           <motion.div
             key={plan.id}
             initial={{ opacity: 0, y: 16 }}
@@ -120,7 +99,7 @@ export function SubscriptionPlans({
           >
             <Card
               className={cn(
-                "relative flex w-full flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-lg",
+                "liquid-glass-card glow-border relative flex w-full flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-lg",
                 plan.popular
                   ? "border-primary shadow-md ring-1 ring-primary/25"
                   : "border-border"
@@ -169,16 +148,10 @@ export function SubscriptionPlans({
                   type="button"
                   size="lg"
                   variant={plan.popular ? "default" : "outline"}
-                  className="w-full"
-                  disabled={loadingPlan !== null}
-                  onClick={() => void handleSubscribe(plan)}
+                  className="w-full h-11"
+                  onClick={() => handleSubscribe(plan)}
                 >
-                  {isBusy ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Activating…
-                    </>
-                  ) : !authenticated ? (
+                  {!authenticated ? (
                     <>
                       <Lock className="h-4 w-4" />
                       Sign in &amp; Subscribe
@@ -197,13 +170,22 @@ export function SubscriptionPlans({
                 </Button>
                 <p className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
                   <ShieldCheck className="h-3 w-3 text-primary" />
-                  Unlocks content immediately upon activation
+                  Pay securely via UPI, Cards, or NetBanking
                 </p>
               </CardFooter>
             </Card>
           </motion.div>
-        );
-      })}
-    </div>
+        ))}
+      </div>
+
+      <PaymentModal
+        plan={selectedPlan}
+        open={Boolean(selectedPlan)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedPlan(null);
+        }}
+        safeNext={safeNext}
+      />
+    </>
   );
 }

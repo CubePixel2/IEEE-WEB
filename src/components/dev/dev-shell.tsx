@@ -18,6 +18,7 @@ import {
   Loader2,
   Bot,
   Activity,
+  CreditCard,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
@@ -38,6 +39,7 @@ const DEV_NAV = [
   { label: "System Overview", href: "/dev", icon: Terminal, matchExact: true },
   { label: "Admin Panel", href: "/admin", icon: ShieldCheck },
   { label: "Users & Roles", href: "/admin/users", icon: Users },
+  { label: "Payments", href: "/admin/payments", icon: CreditCard },
   { label: "AI Settings", href: "/admin/settings/ai", icon: Settings },
   { label: "Pipeline & Digest", href: "/admin/pipeline", icon: Activity },
   { label: "Tech Studio", href: "/portal/tech", icon: Wrench },
