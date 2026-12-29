@@ -78,7 +78,7 @@ export default function AboutPage() {
 
       <main id="main-content" className="bg-liquid-atmosphere flex-1 -mt-16 overflow-x-clip">
         {/* Hero Section */}
-        <section className="relative overflow-hidden border-b border-border/60 pt-28 pb-16 sm:pt-32 sm:pb-24">
+        <section className="relative overflow-hidden border-b border-border/60 pt-24 pb-12 sm:pt-32 sm:pb-24">
           {/* Architectural grid + ambient light orbs */}
           <div
             aria-hidden="true"
@@ -102,7 +102,7 @@ export default function AboutPage() {
                   Student-Driven Initiative · Kerala
                 </div>
 
-                <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+                <h1 className="mt-5 font-display text-[2rem] leading-[1.12] font-extrabold tracking-tight text-foreground sm:mt-6 sm:text-5xl lg:text-6xl">
                   About{" "}
                   <span className="bg-gradient-to-r from-[#00629B] via-sky-500 to-emerald-500 bg-clip-text text-transparent dark:from-sky-300 dark:via-cyan-300 dark:to-emerald-300">
                     IEEE Kerala Hub
@@ -114,14 +114,14 @@ export default function AboutPage() {
                   opportunities, scholarships, events, and tech updates.
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                  <Button asChild size="lg" className="liquid-glass-cta rounded-full px-6 text-white dark:text-[#051324]">
+                <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
+                  <Button asChild size="lg" className="liquid-glass-cta h-11 w-full rounded-full px-6 text-white sm:w-auto dark:text-[#051324]">
                     <Link href="/opportunities">
                       Explore Opportunities
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   </Button>
-                  <Button asChild variant="outline" size="lg" className="liquid-glass-card rounded-full px-6">
+                  <Button asChild variant="outline" size="lg" className="liquid-glass-card h-11 w-full rounded-full px-6 sm:w-auto">
                     <Link href="#team">
                       <Users className="h-4 w-4" />
                       Meet the Team

@@ -49,12 +49,21 @@ export function AnimatedCategoryCards({
 }) {
   return (
     <div className="relative mt-8">
-      {/* Shared lazy-loaded interactive 3D ambient backdrop behind category tracks */}
+      {/* Desktop: shared lazy-loaded interactive 3D WebGL backdrop (unchanged) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-x-6 -inset-y-10 hidden opacity-90 lg:block"
       >
         <CategoryGridScene className="h-full w-full" />
+      </div>
+
+      {/* Mobile-only: lightweight animated ambient glow orbs behind carousel */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-0 overflow-hidden lg:hidden"
+      >
+        <div className="animate-float-slow absolute -left-10 top-6 h-40 w-40 rounded-full bg-[#00629B]/20 blur-3xl dark:bg-sky-500/20" />
+        <div className="animate-float-delayed absolute -right-10 bottom-4 h-44 w-44 rounded-full bg-emerald-400/18 blur-3xl dark:bg-emerald-400/18" />
       </div>
 
       <div
@@ -77,7 +86,7 @@ export function AnimatedCategoryCards({
               data-aos="zoom-in-up"
               data-aos-delay={Math.min(idx * 80, 400)}
               suppressHydrationWarning
-              className="h-full w-[82vw] max-w-[290px] shrink-0 snap-start sm:w-auto sm:max-w-none"
+              className="mobile-carousel-visible h-full w-[80vw] max-w-[285px] shrink-0 snap-start sm:w-auto sm:max-w-none"
             >
               <TiltCard3D
                 maxTilt={9}

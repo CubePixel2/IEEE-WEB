@@ -32,12 +32,13 @@ export function AosProvider() {
         if (cancelled) return;
         rafId = requestAnimationFrame(() => {
           if (cancelled) return;
+          const isMobileViewport = window.innerWidth < 768;
           if (!initializedRef.current) {
             AOS.init({
-              duration: 680,
+              duration: isMobileViewport ? 560 : 680,
               easing: "ease-out-cubic",
               once: true,
-              offset: 48,
+              offset: isMobileViewport ? 20 : 48,
               throttleDelay: 60,
               disable: () =>
                 window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -50,11 +51,22 @@ export function AosProvider() {
       };
 
       if (!initializedRef.current && document.readyState !== "complete") {
+        let ran = false;
+        const triggerOnce = () => {
+          if (ran || cancelled) return;
+          ran = true;
+          runAos();
+        };
         const onLoad = () => {
-          timerId = window.setTimeout(runAos, 100);
+          timerId = window.setTimeout(triggerOnce, 100);
         };
         window.addEventListener("load", onLoad, { once: true });
-        cleanupLoad = () => window.removeEventListener("load", onLoad);
+        // Safety fallback on slow mobile networks so animations never stay stuck
+        const fallbackId = window.setTimeout(triggerOnce, 900);
+        cleanupLoad = () => {
+          window.removeEventListener("load", onLoad);
+          window.clearTimeout(fallbackId);
+        };
       } else {
         timerId = window.setTimeout(runAos, 150);
       }
