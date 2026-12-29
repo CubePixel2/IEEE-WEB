@@ -68,7 +68,7 @@ export function AnimatedCategoryCards({
 
       <div
         className={cn(
-          "no-scrollbar relative z-10 -mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 sm:grid-cols-2 lg:grid-cols-3",
+          "no-scrollbar relative z-10 -mx-4 flex snap-x snap-mandatory scroll-pl-4 gap-3.5 overflow-x-auto px-4 py-2 sm:mx-0 sm:grid sm:gap-5 sm:overflow-visible sm:px-0 sm:py-0 sm:grid-cols-2 lg:grid-cols-3",
           categories.length >= 5 ? "xl:grid-cols-5" : "lg:grid-cols-4"
         )}
       >
@@ -86,7 +86,7 @@ export function AnimatedCategoryCards({
               data-aos="zoom-in-up"
               data-aos-delay={Math.min(idx * 80, 400)}
               suppressHydrationWarning
-              className="mobile-carousel-visible h-full w-[80vw] max-w-[285px] shrink-0 snap-start sm:w-auto sm:max-w-none"
+              className="mobile-carousel-visible h-full w-[78vw] max-w-[280px] shrink-0 snap-start sm:w-auto sm:max-w-none"
             >
               <TiltCard3D
                 maxTilt={9}

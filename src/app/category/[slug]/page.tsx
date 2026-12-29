@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, SearchX, ArrowLeft } from "lucide-react";
 import { getCategories, getOpportunities } from "@/lib/data";
+import { parseDeadlineFilter, parseSortOption } from "@/lib/search-filters";
 import { cn } from "@/lib/utils";
 import { CATEGORY_STYLE_MAP } from "@/types/database";
 import { SiteHeader } from "@/components/public/site-header";
@@ -23,6 +24,7 @@ interface CategoryPageProps {
   searchParams: Promise<{
     q?: string;
     sort?: string;
+    deadline?: string;
     upcoming?: string;
     page?: string;
   }>;
@@ -44,9 +46,8 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   const sp = await searchParams;
 
   const search = sp.q?.trim() || undefined;
-  const sort: "newest" | "deadline" | "popular" =
-    sp.sort === "deadline" || sp.sort === "popular" ? sp.sort : "newest";
-  const upcomingOnly = sp.upcoming === "true";
+  const sort = parseSortOption(sp.sort);
+  const deadline = parseDeadlineFilter(sp.deadline, sp.upcoming);
   const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
 
   const [categories, result] = await Promise.all([
@@ -55,7 +56,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
       categorySlug: slug,
       search,
       sort,
-      upcomingOnly,
+      deadline,
       page,
       pageSize: 9,
     }),
@@ -69,7 +70,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   const catWithCount = categories.find((c) => c.id === category.id);
   const style =
     CATEGORY_STYLE_MAP[category.slug] ?? CATEGORY_STYLE_MAP["ieee-pes-updates"];
-  const hasFilters = Boolean(search || upcomingOnly || sort !== "newest");
+  const hasFilters = Boolean(search || deadline !== "all" || sort !== "newest");
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -144,7 +145,12 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
         {/* Filtered Grid */}
         <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <Suspense fallback={<Skeleton className="h-18 w-full rounded-2xl" />}>
-            <FilterBar activeCategorySlug={category.slug} />
+            <FilterBar
+              categories={categories}
+              activeCategorySlug={category.slug}
+              showCategoryPills
+              totalCount={result.total}
+            />
           </Suspense>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
@@ -182,7 +188,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
                 searchParams={{
                   q: search,
                   sort: sort !== "newest" ? sort : undefined,
-                  upcoming: upcomingOnly ? "true" : undefined,
+                  deadline: deadline !== "all" ? deadline : undefined,
                 }}
               />
             </>

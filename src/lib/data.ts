@@ -1,4 +1,10 @@
 import { createClient } from "@/lib/supabase/server";
+import {
+  getIsoDateOffset,
+  scoreOpportunityRelevance,
+  type DeadlineFilter,
+  type SortOption,
+} from "@/lib/search-filters";
 import type { Category, Opportunity } from "@/types/database";
 
 export async function getCategories(): Promise<(Category & { count: number })[]> {
@@ -35,7 +41,8 @@ export async function getFeaturedOpportunities(limit = 5): Promise<Opportunity[]
 export interface OpportunityQueryOptions {
   categorySlug?: string;
   search?: string;
-  sort?: "newest" | "deadline" | "popular";
+  sort?: SortOption;
+  deadline?: DeadlineFilter;
   upcomingOnly?: boolean;
   page?: number;
   pageSize?: number;
@@ -46,11 +53,13 @@ export async function getOpportunities(options: OpportunityQueryOptions = {}) {
     categorySlug,
     search,
     sort = "newest",
+    deadline: rawDeadline,
     upcomingOnly = false,
     page = 1,
     pageSize = 9,
   } = options;
 
+  const deadline: DeadlineFilter = rawDeadline ?? (upcomingOnly ? "upcoming" : "all");
   const supabase = await createClient();
   let category: Category | null = null;
 
@@ -77,18 +86,29 @@ export async function getOpportunities(options: OpportunityQueryOptions = {}) {
 
   const trimmed = search?.trim();
   if (trimmed) {
-    // Use PostgreSQL safe full-text search or sanitized ilike
-    const safeLike = trimmed.replace(/[%_,]/g, "");
+    const safeLike = trimmed.replace(/[%_,()]/g, "").trim();
     if (safeLike) {
       query = query.or(
-        `title.ilike.%${safeLike}%,summary.ilike.%${safeLike}%,organizer.ilike.%${safeLike}%,location.ilike.%${safeLike}%`
+        `title.ilike.%${safeLike}%,summary.ilike.%${safeLike}%,full_content.ilike.%${safeLike}%,organizer.ilike.%${safeLike}%,location.ilike.%${safeLike}%`
       );
     }
   }
 
-  if (upcomingOnly) {
-    const today = new Date().toISOString().slice(0, 10);
+  const today = getIsoDateOffset(0);
+  if (deadline === "upcoming") {
     query = query.or(`deadline.gte.${today},event_date.gte.${today}`);
+  } else if (deadline === "week") {
+    const weekEnd = getIsoDateOffset(7);
+    query = query.or(
+      `and(deadline.gte.${today},deadline.lte.${weekEnd}),and(event_date.gte.${today},event_date.lte.${weekEnd})`
+    );
+  } else if (deadline === "month") {
+    const monthEnd = getIsoDateOffset(30);
+    query = query.or(
+      `and(deadline.gte.${today},deadline.lte.${monthEnd}),and(event_date.gte.${today},event_date.lte.${monthEnd})`
+    );
+  } else if (deadline === "expired") {
+    query = query.lt("deadline", today);
   }
 
   if (sort === "deadline") {
@@ -96,12 +116,30 @@ export async function getOpportunities(options: OpportunityQueryOptions = {}) {
   } else if (sort === "popular") {
     query = query.order("view_count", { ascending: false });
   } else {
-    query = query.order("published_at", { ascending: false });
+    query = query
+      .order("is_featured", { ascending: sort === "relevant" ? false : false })
+      .order("published_at", { ascending: false });
   }
 
   const safePage = Math.max(1, page);
   const from = (safePage - 1) * pageSize;
   const to = from + pageSize - 1;
+
+  if (sort === "relevant" && trimmed) {
+    const { data, count } = await query.limit(100);
+    const ranked = ((data ?? []) as Opportunity[]).sort(
+      (a, b) => scoreOpportunityRelevance(b, trimmed) - scoreOpportunityRelevance(a, trimmed)
+    );
+    const total = count ?? ranked.length;
+    return {
+      items: ranked.slice(from, to + 1),
+      total,
+      page: safePage,
+      pageSize,
+      totalPages: Math.max(1, Math.ceil(total / pageSize)),
+      category,
+    };
+  }
 
   const { data, count } = await query.range(from, to);
   const total = count ?? 0;

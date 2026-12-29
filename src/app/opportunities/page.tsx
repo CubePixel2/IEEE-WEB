@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SearchX, Compass } from "lucide-react";
 import { getCategories, getOpportunities } from "@/lib/data";
+import { parseDeadlineFilter, parseSortOption } from "@/lib/search-filters";
 import { SiteHeader } from "@/components/public/site-header";
 import { SiteFooter } from "@/components/public/site-footer";
 import { FilterBar } from "@/components/public/filter-bar";
@@ -23,6 +24,7 @@ interface OpportunitiesPageProps {
   searchParams: Promise<{
     q?: string;
     sort?: string;
+    deadline?: string;
     upcoming?: string;
     category?: string;
     page?: string;
@@ -32,9 +34,8 @@ interface OpportunitiesPageProps {
 export default async function OpportunitiesPage({ searchParams }: OpportunitiesPageProps) {
   const params = await searchParams;
   const search = params.q?.trim() || undefined;
-  const sort: "newest" | "deadline" | "popular" =
-    params.sort === "deadline" || params.sort === "popular" ? params.sort : "newest";
-  const upcomingOnly = params.upcoming === "true";
+  const sort = parseSortOption(params.sort);
+  const deadline = parseDeadlineFilter(params.deadline, params.upcoming);
   const categorySlug = params.category?.trim() || undefined;
   const page = Math.max(1, Number.parseInt(params.page ?? "1", 10) || 1);
 
@@ -44,13 +45,13 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
       categorySlug,
       search,
       sort,
-      upcomingOnly,
+      deadline,
       page,
       pageSize: 9,
     }),
   ]);
 
-  const hasFilters = Boolean(search || upcomingOnly || categorySlug || sort !== "newest");
+  const hasFilters = Boolean(search || deadline !== "all" || categorySlug || sort !== "newest");
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -89,6 +90,7 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
               categories={categories}
               activeCategorySlug={categorySlug}
               showCategoryPills
+              totalCount={result.total}
             />
           </Suspense>
 
@@ -135,7 +137,7 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
                 searchParams={{
                   q: search,
                   sort: sort !== "newest" ? sort : undefined,
-                  upcoming: upcomingOnly ? "true" : undefined,
+                  deadline: deadline !== "all" ? deadline : undefined,
                   category: categorySlug,
                 }}
               />

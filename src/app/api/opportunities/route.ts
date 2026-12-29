@@ -3,12 +3,19 @@ import { z } from "zod";
 import { getStaffSession } from "@/lib/auth";
 import { checkContentAccess } from "@/lib/subscription";
 import { createClient } from "@/lib/supabase/server";
+import {
+  getIsoDateOffset,
+  parseDeadlineFilter,
+  scoreOpportunityRelevance,
+} from "@/lib/search-filters";
 import { getSafeExternalUrl, normalizeUrl, simpleHash, slugify } from "@/lib/utils";
+import type { Opportunity } from "@/types/database";
 
 const listQuerySchema = z.object({
   category: z.string().trim().max(80).optional(),
   search: z.string().trim().max(120).optional(),
-  sort: z.enum(["newest", "deadline", "popular"]).default("newest"),
+  sort: z.enum(["newest", "deadline", "relevant", "popular"]).default("newest"),
+  deadline: z.enum(["all", "upcoming", "week", "month", "expired"]).optional(),
   upcoming: z.enum(["true", "false", "1", "0"]).optional(),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(50).default(12),
@@ -42,8 +49,9 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const parsed = listQuerySchema.safeParse({
       category: searchParams.get("category") ?? undefined,
-      search: searchParams.get("search") ?? undefined,
+      search: searchParams.get("search") ?? searchParams.get("q") ?? undefined,
       sort: searchParams.get("sort") ?? undefined,
+      deadline: searchParams.get("deadline") ?? undefined,
       upcoming: searchParams.get("upcoming") ?? undefined,
       page: searchParams.get("page") ?? undefined,
       pageSize: searchParams.get("pageSize") ?? undefined,
@@ -56,7 +64,8 @@ export async function GET(request: Request) {
       );
     }
 
-    const { category, search, sort, upcoming, page, pageSize } = parsed.data;
+    const { category, search, sort, deadline: rawDeadline, upcoming, page, pageSize } = parsed.data;
+    const deadline = parseDeadlineFilter(rawDeadline, upcoming);
     const supabase = await createClient();
 
     let categoryId: string | null = null;
@@ -92,14 +101,26 @@ export async function GET(request: Request) {
       const safeLike = search.replace(/[%_,()]/g, "").trim();
       if (safeLike) {
         query = query.or(
-          `title.ilike.%${safeLike}%,summary.ilike.%${safeLike}%,organizer.ilike.%${safeLike}%,location.ilike.%${safeLike}%`
+          `title.ilike.%${safeLike}%,summary.ilike.%${safeLike}%,full_content.ilike.%${safeLike}%,organizer.ilike.%${safeLike}%,location.ilike.%${safeLike}%`
         );
       }
     }
 
-    if (upcoming === "true" || upcoming === "1") {
-      const today = new Date().toISOString().slice(0, 10);
+    const today = getIsoDateOffset(0);
+    if (deadline === "upcoming") {
       query = query.or(`deadline.gte.${today},event_date.gte.${today}`);
+    } else if (deadline === "week") {
+      const weekEnd = getIsoDateOffset(7);
+      query = query.or(
+        `and(deadline.gte.${today},deadline.lte.${weekEnd}),and(event_date.gte.${today},event_date.lte.${weekEnd})`
+      );
+    } else if (deadline === "month") {
+      const monthEnd = getIsoDateOffset(30);
+      query = query.or(
+        `and(deadline.gte.${today},deadline.lte.${monthEnd}),and(event_date.gte.${today},event_date.lte.${monthEnd})`
+      );
+    } else if (deadline === "expired") {
+      query = query.lt("deadline", today);
     }
 
     if (sort === "deadline") {
@@ -107,21 +128,40 @@ export async function GET(request: Request) {
     } else if (sort === "popular") {
       query = query.order("view_count", { ascending: false });
     } else {
-      query = query.order("published_at", { ascending: false });
+      query = query
+        .order("is_featured", { ascending: false })
+        .order("published_at", { ascending: false });
     }
 
     const from = (page - 1) * pageSize;
     const to = from + pageSize - 1;
-    const { data, count, error } = await query.range(from, to);
 
-    if (error) {
-      console.error("GET /api/opportunities DB error:", error.message);
-      return NextResponse.json({ error: "Unable to load opportunities." }, { status: 500 });
+    let rows: Opportunity[] = [];
+    let total = 0;
+
+    if (sort === "relevant" && search) {
+      const { data, count, error } = await query.limit(100);
+      if (error) {
+        console.error("GET /api/opportunities DB error:", error.message);
+        return NextResponse.json({ error: "Unable to load opportunities." }, { status: 500 });
+      }
+      const ranked = ((data ?? []) as Opportunity[]).sort(
+        (a, b) => scoreOpportunityRelevance(b, search) - scoreOpportunityRelevance(a, search)
+      );
+      total = count ?? ranked.length;
+      rows = ranked.slice(from, to + 1);
+    } else {
+      const { data, count, error } = await query.range(from, to);
+      if (error) {
+        console.error("GET /api/opportunities DB error:", error.message);
+        return NextResponse.json({ error: "Unable to load opportunities." }, { status: 500 });
+      }
+      rows = (data ?? []) as Opportunity[];
+      total = count ?? 0;
     }
 
-    const total = count ?? 0;
     const access = await checkContentAccess();
-    const safeItems = (data ?? []).map((item) =>
+    const safeItems = rows.map((item) =>
       access.canViewFull
         ? { ...item, is_locked: false }
         : {

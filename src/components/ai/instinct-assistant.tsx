@@ -90,14 +90,16 @@ export function InstinctAssistant({
     );
   }
 
-  // Floating widget (positioned cleanly above the mobile Liquid Glass tab bar when visible)
+  // Floating widget: on mobile/tablet pages that already show the Liquid Glass bottom tab bar
+  // (which includes the AI Bot tab), hide the floating circle to keep cards unobstructed.
+  // Desktop (xl+) and admin/dev/auth pages keep the floating button unchanged.
   return (
     <div
       className={cn(
-        "fixed right-[max(1rem,env(safe-area-inset-right))] z-50 flex flex-col items-end gap-3 sm:right-5",
+        "fixed right-[max(1rem,env(safe-area-inset-right))] z-50 flex-col items-end gap-3 sm:right-5",
         hasBottomTabBar
-          ? "bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+4.75rem)] xl:bottom-5"
-          : "bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-5",
+          ? "hidden xl:bottom-5 xl:flex"
+          : "bottom-[max(1rem,env(safe-area-inset-bottom))] flex sm:bottom-5",
         className
       )}
     >

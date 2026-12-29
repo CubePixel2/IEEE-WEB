@@ -18,6 +18,7 @@ import { SiteHeader } from "@/components/public/site-header";
 import { SiteFooter } from "@/components/public/site-footer";
 import { AnimatedHero } from "@/components/public/animated-hero";
 import { AnimatedCategoryCards } from "@/components/public/animated-category-cards";
+import { HomeSearchBar } from "@/components/public/home-search-bar";
 import { OpportunityCard } from "@/components/public/opportunity-card";
 import { NewsletterForm } from "@/components/public/newsletter-form";
 import { ScrollProgressBar } from "@/components/motion/motion-primitives";
@@ -73,8 +74,13 @@ export default async function HomePage() {
         {/* Animated 3D Hero Section */}
         <AnimatedHero featured={featured} stats={stats} />
 
+        {/* Prominent Global Real-Time Search & Filters */}
+        <section className="mx-auto max-w-7xl px-4 pt-8 pb-2 sm:px-6 sm:pt-10 lg:px-8">
+          <HomeSearchBar categories={categories} />
+        </section>
+
         {/* Interactive 3D Category Track Cards */}
-        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-16 lg:px-8">
+        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
           <div
             data-aos="fade-right"
             suppressHydrationWarning
