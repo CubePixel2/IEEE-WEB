@@ -110,7 +110,7 @@ export function AboutTeamGrid() {
               <article
                 className={cn(
                   "liquid-glass-card glow-border group relative flex h-full flex-col overflow-hidden rounded-3xl p-5 sm:p-7 transition-all duration-300",
-                  "hover:-translate-y-1 hover:shadow-2xl",
+                  "hover:-translate-y-1.5 hover:scale-[1.015] hover:shadow-2xl",
                   member.borderGlow
                 )}
               >

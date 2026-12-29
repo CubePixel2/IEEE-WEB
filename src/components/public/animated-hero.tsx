@@ -151,7 +151,7 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
                 asChild
                 variant="outline"
                 size="lg"
-                className="h-11 w-full bg-card/85 backdrop-blur-sm hover:bg-secondary/90 sm:w-auto"
+                className="liquid-glass-panel h-11 w-full hover:bg-white/90 sm:w-auto dark:hover:bg-sky-950/70"
               >
                 <Link href="#newsletter">
                   <Mail className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
@@ -183,7 +183,7 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
                 </p>
               </div>
               <div className="hidden h-9 w-px bg-border sm:block" aria-hidden="true" />
-              <div className="col-span-2 flex items-center gap-2.5 rounded-xl border border-emerald-200/80 bg-emerald-50/85 px-3.5 py-2.5 shadow-xs backdrop-blur-xs sm:col-span-1 sm:py-2 dark:border-emerald-800/60 dark:bg-emerald-950/55">
+              <div className="col-span-2 flex items-center gap-2.5 rounded-xl border border-emerald-300/60 bg-emerald-50/75 px-3.5 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-md sm:col-span-1 sm:py-2 dark:border-emerald-400/25 dark:bg-emerald-950/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
                 <CheckCircle2
                   className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
                   aria-hidden="true"
@@ -254,8 +254,8 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
                         <Link
                           href={`/opportunities/${item.slug}`}
                           className={cn(
-                            "group block rounded-2xl border border-border/80 bg-background/85 p-3.5 transition-colors duration-200 hover:border-primary/45 hover:bg-card hover:shadow-md hover:shadow-primary/5 sm:p-4",
-                            idx === 0 && "border-primary/35 bg-card/95 shadow-xs"
+                            "group block rounded-2xl border border-white/70 bg-white/65 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:bg-white/88 hover:shadow-md hover:shadow-primary/10 sm:p-4 dark:border-sky-300/18 dark:bg-[#0d1f38]/58 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] dark:hover:border-sky-300/40 dark:hover:bg-[#112948]/75",
+                            idx === 0 && "border-primary/35 bg-white/80 dark:border-sky-300/30 dark:bg-[#0f2542]/70"
                           )}
                         >
                           <div className="flex items-center justify-between gap-2">

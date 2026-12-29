@@ -20,7 +20,7 @@ const QUICK_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-card/70">
+    <footer className="liquid-glass-panel rounded-none border-x-0 border-b-0">
       <div className="mx-auto max-w-7xl px-4 pt-10 pb-[calc(max(1rem,env(safe-area-inset-bottom))+6.5rem)] sm:px-6 sm:pt-14 xl:pb-14 lg:px-8">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           {/* Brand & Ecosystem Note */}

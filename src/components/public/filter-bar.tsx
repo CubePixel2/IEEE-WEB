@@ -85,7 +85,7 @@ export function FilterBar({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border bg-card p-3.5 shadow-xs space-y-3.5 transition-opacity sm:p-4 sm:space-y-4",
+        "liquid-glass-panel glow-border rounded-2xl p-3.5 space-y-3.5 transition-opacity sm:p-5 sm:space-y-4",
         isPending && "opacity-75",
         className
       )}

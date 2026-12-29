@@ -69,7 +69,7 @@ export default async function HomePage() {
       <ScrollProgressBar />
       <SiteHeader />
 
-      <main id="main-content" className="flex-1 -mt-16 overflow-x-clip">
+      <main id="main-content" className="bg-liquid-atmosphere flex-1 -mt-16 overflow-x-clip">
         {/* Animated 3D Hero Section */}
         <AnimatedHero featured={featured} stats={stats} />
 

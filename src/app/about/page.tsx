@@ -76,7 +76,7 @@ export default function AboutPage() {
       <ScrollProgressBar />
       <SiteHeader />
 
-      <main id="main-content" className="flex-1 -mt-16 overflow-x-clip">
+      <main id="main-content" className="bg-liquid-atmosphere flex-1 -mt-16 overflow-x-clip">
         {/* Hero Section */}
         <section className="relative overflow-hidden border-b border-border/60 pt-28 pb-16 sm:pt-32 sm:pb-24">
           {/* Architectural grid + ambient light orbs */}

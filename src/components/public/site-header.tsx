@@ -120,10 +120,10 @@ export function SiteHeader() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative rounded-full px-2.5 py-1.5 text-[12.5px] font-medium transition-colors whitespace-nowrap 2xl:px-3 2xl:text-[13px]",
+                  "relative rounded-full px-2.5 py-1.5 text-[12.5px] font-medium transition-all duration-200 whitespace-nowrap 2xl:px-3 2xl:text-[13px]",
                   active
                     ? "text-[#004c78] dark:text-sky-100 font-semibold"
-                    : "text-foreground/75 hover:text-foreground"
+                    : "text-foreground/75 hover:bg-white/50 hover:text-foreground dark:hover:bg-sky-300/10"
                 )}
               >
                 {active && (
@@ -159,10 +159,10 @@ export function SiteHeader() {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative rounded-full px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap",
+                    "relative rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-200 whitespace-nowrap",
                     active
                       ? "text-[#004c78] dark:text-sky-100 font-semibold"
-                      : "text-foreground/75 hover:text-foreground"
+                      : "text-foreground/75 hover:bg-white/50 hover:text-foreground dark:hover:bg-sky-300/10"
                   )}
                 >
                   {active && (

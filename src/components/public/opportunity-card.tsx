@@ -70,7 +70,7 @@ export function OpportunityCard({ opportunity, className }: OpportunityCardProps
   return (
     <motion.div
       className={cn("h-full", className)}
-      whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+      whileHover={prefersReducedMotion ? undefined : { y: -5, scale: 1.012 }}
       whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
       transition={{ type: "spring", stiffness: 360, damping: 26, mass: 0.7 }}
     >
@@ -162,7 +162,7 @@ export function OpportunityCard({ opportunity, className }: OpportunityCardProps
               <span
                 key={tag}
                 className={cn(
-                  "truncate rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground",
+                  "truncate rounded-md border border-border/60 bg-white/55 px-2 py-0.5 text-[11px] font-medium text-muted-foreground backdrop-blur-xs dark:bg-sky-950/40 dark:border-sky-400/15",
                   idx >= 2 && "hidden sm:inline-flex"
                 )}
               >

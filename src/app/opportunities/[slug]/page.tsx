@@ -273,7 +273,7 @@ export default async function OpportunityDetailPage({
                     return (
                       <div
                         key={item.label}
-                        className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4 shadow-xs"
+                        className="liquid-glass-card glow-border flex items-start gap-3 rounded-2xl p-4 transition-transform duration-200 hover:-translate-y-0.5"
                       >
                         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                           <Icon className="h-4.5 w-4.5" aria-hidden="true" />
@@ -293,7 +293,7 @@ export default async function OpportunityDetailPage({
               )}
 
               {/* Summary Callout */}
-              <div className="rounded-2xl border border-primary/25 bg-primary/[0.04] p-5 dark:bg-sky-500/[0.07]">
+              <div className="liquid-glass-panel rounded-2xl border-primary/25 p-5 dark:border-sky-400/25">
                 <p className="text-xs font-semibold uppercase tracking-wider text-primary">
                   Quick Summary
                 </p>
@@ -304,7 +304,7 @@ export default async function OpportunityDetailPage({
 
               {/* Full Content (Subscription Gated) */}
               {access.canViewFull ? (
-                <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-xs">
+                <div className="liquid-glass-panel rounded-2xl p-6 sm:p-8">
                   <h2 className="font-display text-lg font-bold tracking-tight text-foreground border-b border-border pb-3">
                     Full Details
                   </h2>
@@ -365,7 +365,7 @@ export default async function OpportunityDetailPage({
 
             {/* Sidebar Mini Newsletter CTA */}
             <aside className="lg:col-span-4 space-y-6">
-              <div className="sticky top-24 rounded-2xl border border-border bg-card p-5 shadow-xs space-y-4">
+              <div className="liquid-glass-card sticky top-24 rounded-2xl p-5 space-y-4">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <Mail className="h-4.5 w-4.5" aria-hidden="true" />
