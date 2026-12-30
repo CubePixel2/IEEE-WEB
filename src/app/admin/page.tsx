@@ -20,6 +20,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getInstinctSettings } from "@/lib/instinct/settings";
 import { RequireStaffLayout } from "@/components/admin/require-staff-layout";
 import { InstinctAssistant } from "@/components/ai/instinct-assistant";
+import { PerformanceModeToggle } from "@/components/admin/performance-mode-toggle";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -504,6 +505,9 @@ export default async function AdminOverviewPage() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Adaptive 3D Performance Mode Testing Toggle */}
+        <PerformanceModeToggle compact />
 
         {/* Instinct AI Assistant Panel (Admin / Dev scope) */}
         <Card>

@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
@@ -20,18 +19,13 @@ import { CATEGORY_STYLE_MAP, type Opportunity } from "@/types/database";
 import { CategoryIcon } from "@/components/category-icon";
 import { Button } from "@/components/ui/button";
 import { AnimatedCounter } from "@/components/motion/motion-primitives";
+import { Adaptive3D } from "@/components/three/Adaptive3D";
+import {
+  HeroSceneFallback,
+  HeroSceneSkeleton,
+} from "@/components/three/hero-scene-fallback";
 
-const HeroScene = dynamic(() => import("@/components/three/hero-scene"), {
-  ssr: false,
-  loading: () => (
-    <div
-      aria-hidden="true"
-      className="flex h-full w-full items-center justify-center opacity-50"
-    >
-      <div className="h-64 w-64 rounded-full bg-gradient-to-tr from-[#00629B]/20 via-sky-400/15 to-emerald-400/20 blur-2xl" />
-    </div>
-  ),
-});
+const loadHeroScene = () => import("@/components/three/hero-scene");
 
 export interface AnimatedHeroProps {
   featured: Opportunity[];
@@ -85,13 +79,19 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
         className="pointer-events-none absolute -bottom-16 left-[-3rem] h-80 w-80 rounded-full bg-emerald-500/12 blur-3xl dark:bg-emerald-400/12"
       />
 
-      {/* Full-section interactive 3D WebGL scene (unified for mobile & desktop) */}
+      {/* Adaptive 3D background: full WebGL on capable desktops, lightweight CSS 3D crystal on mobile/low-end */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-12 h-[28rem] w-full opacity-50 sm:top-8 sm:h-[34rem] sm:opacity-65 lg:inset-0 lg:h-full lg:opacity-95"
       >
         <div className="h-full w-full lg:pl-[26%]">
-          <HeroScene className="h-full w-full" />
+          <Adaptive3D
+            loader={loadHeroScene}
+            componentProps={{ className: "h-full w-full" }}
+            fallback={<HeroSceneFallback className="h-full w-full" />}
+            skeleton={<HeroSceneSkeleton className="h-full w-full" />}
+            className="h-full w-full"
+          />
         </div>
         {/* Soft mobile readability scrim so hero text stays crisp over the 3D core */}
         <div className="absolute inset-0 bg-gradient-to-b from-background/10 via-background/45 to-background lg:hidden" />

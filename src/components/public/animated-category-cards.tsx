@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -8,11 +7,14 @@ import { CATEGORY_STYLE_MAP, type Category } from "@/types/database";
 import { CategoryIcon } from "@/components/category-icon";
 import { Badge } from "@/components/ui/badge";
 import { TiltCard3D } from "@/components/motion/motion-primitives";
+import { Adaptive3D } from "@/components/three/Adaptive3D";
+import {
+  CategoryGridFallback,
+  CategoryGridSkeleton,
+} from "@/components/three/category-grid-fallback";
 
-const CategoryGridScene = dynamic(
-  () => import("@/components/three/category-grid-scene"),
-  { ssr: false }
-);
+const loadCategoryGridScene = () =>
+  import("@/components/three/category-grid-scene");
 
 export interface CategoryWithCount extends Category {
   count: number;
@@ -49,21 +51,18 @@ export function AnimatedCategoryCards({
 }) {
   return (
     <div className="relative mt-8">
-      {/* Desktop: shared lazy-loaded interactive 3D WebGL backdrop (unchanged) */}
+      {/* Adaptive 3D backdrop: full WebGL on capable desktops, lightweight ambient orbs on mobile/low-end */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-6 -inset-y-10 hidden opacity-90 lg:block"
+        className="pointer-events-none absolute -inset-x-6 -inset-y-10 z-0 opacity-90"
       >
-        <CategoryGridScene className="h-full w-full" />
-      </div>
-
-      {/* Mobile-only: lightweight animated ambient glow orbs behind carousel */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-0 overflow-hidden lg:hidden"
-      >
-        <div className="animate-float-slow absolute -left-10 top-6 h-40 w-40 rounded-full bg-[#00629B]/20 blur-3xl dark:bg-sky-500/20" />
-        <div className="animate-float-delayed absolute -right-10 bottom-4 h-44 w-44 rounded-full bg-emerald-400/18 blur-3xl dark:bg-emerald-400/18" />
+        <Adaptive3D
+          loader={loadCategoryGridScene}
+          componentProps={{ className: "h-full w-full" }}
+          fallback={<CategoryGridFallback className="h-full w-full" />}
+          skeleton={<CategoryGridSkeleton className="h-full w-full" />}
+          className="h-full w-full"
+        />
       </div>
 
       <div

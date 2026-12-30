@@ -23,19 +23,6 @@ function useIsDarkMode(): boolean {
   return isDark;
 }
 
-function canUseWebGL(): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    const canvas = document.createElement("canvas");
-    return Boolean(
-      canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: false }) ||
-        canvas.getContext("webgl", { failIfMajorPerformanceCaveat: false })
-    );
-  } catch {
-    return false;
-  }
-}
-
 class SceneErrorBoundary extends React.Component<
   { fallback: React.ReactNode; children: React.ReactNode },
   { hasError: boolean }
@@ -69,13 +56,14 @@ function FloatingPoly({
   scale,
   pointerRef,
   isDark,
-}: FloatingPolyProps) {
+  reducedMotion,
+}: FloatingPolyProps & { reducedMotion: boolean }) {
   const meshRef = React.useRef<THREE.Mesh>(null);
 
   useFrame((state, rawDelta) => {
+    if (reducedMotion || !meshRef.current) return;
     const dt = Math.min(rawDelta, 0.05);
     const t = state.clock.getElapsedTime();
-    if (!meshRef.current) return;
 
     meshRef.current.rotation.x += dt * speed * 0.6;
     meshRef.current.rotation.y += dt * speed;
@@ -107,9 +95,11 @@ function FloatingPoly({
 function CategoryAmbientGroup({
   isDark,
   pointerRef,
+  reducedMotion,
 }: {
   isDark: boolean;
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
+  reducedMotion: boolean;
 }) {
   const shapes: Omit<FloatingPolyProps, "pointerRef" | "isDark">[] = [
     { position: [-5.1, 0.25, -0.8], color: isDark ? "#38bdf8" : "#00629B", geometry: "octa", speed: 0.34, phase: 0.0, scale: 1.05 },
@@ -124,32 +114,48 @@ function CategoryAmbientGroup({
       <ambientLight intensity={isDark ? 0.6 : 0.95} />
       <directionalLight position={[4, 6, 4]} intensity={isDark ? 0.8 : 1.0} />
       {shapes.map((shape, i) => (
-        <FloatingPoly key={i} {...shape} pointerRef={pointerRef} isDark={isDark} />
+        <FloatingPoly
+          key={i}
+          {...shape}
+          pointerRef={pointerRef}
+          isDark={isDark}
+          reducedMotion={reducedMotion}
+        />
       ))}
     </>
   );
 }
 
-export default function CategoryGridScene({ className }: { className?: string }) {
+export interface CategoryGridSceneProps {
+  className?: string;
+  /** Optional reduced-motion override supplied by Adaptive3D. */
+  reducedMotionOverride?: boolean;
+  /** Optional callback fired if the WebGL context is lost at runtime. */
+  onContextLost?: () => void;
+}
+
+export default function CategoryGridScene({
+  className,
+  reducedMotionOverride,
+  onContextLost,
+}: CategoryGridSceneProps) {
   const isDark = useIsDarkMode();
-  const [supported, setSupported] = React.useState(false);
+  const [contextLost, setContextLost] = React.useState(false);
   const pointerRef = React.useRef({ x: 0, y: 0 });
+  const reducedMotion = reducedMotionOverride ?? false;
 
   React.useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced && canUseWebGL()) {
-      setSupported(true);
-    }
-
+    if (reducedMotion) return;
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       pointerRef.current.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointerRef.current.y = -((e.clientY / window.innerHeight) * 2 - 1);
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
-  }, []);
+  }, [reducedMotion]);
 
-  if (!supported) return null;
+  if (contextLost) return null;
 
   return (
     <SceneErrorBoundary fallback={null}>
@@ -162,8 +168,23 @@ export default function CategoryGridScene({ className }: { className?: string })
           dpr={[1, 1.5]}
           gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
           className="h-full w-full"
+          onCreated={({ gl }) => {
+            gl.domElement.addEventListener(
+              "webglcontextlost",
+              (e) => {
+                e.preventDefault();
+                setContextLost(true);
+                onContextLost?.();
+              },
+              { once: true }
+            );
+          }}
         >
-          <CategoryAmbientGroup isDark={isDark} pointerRef={pointerRef} />
+          <CategoryAmbientGroup
+            isDark={isDark}
+            pointerRef={pointerRef}
+            reducedMotion={reducedMotion}
+          />
         </Canvas>
       </div>
     </SceneErrorBoundary>

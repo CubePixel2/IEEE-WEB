@@ -15,6 +15,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ROLE_DEFINITIONS, ROLE_ORDER } from "@/lib/rbac";
 import { cn } from "@/lib/utils";
 import { RequireDevLayout } from "@/components/dev/require-dev-layout";
+import { PerformanceModeToggle } from "@/components/admin/performance-mode-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -136,6 +137,9 @@ export default async function DevPanelPage() {
                 </div>
               </CardContent>
             </Card>
+
+            {/* Adaptive 3D Testing Toggle */}
+            <PerformanceModeToggle />
 
             {/* Database Counts */}
             <section className="space-y-4">
