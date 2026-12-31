@@ -9,16 +9,16 @@ import {
   Sparkles,
   Mail,
   CheckCircle2,
-  Clock,
   Star,
   MapPin,
   Layers,
 } from "lucide-react";
-import { cn, daysUntil } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { CATEGORY_STYLE_MAP, type Opportunity } from "@/types/database";
 import { CategoryIcon } from "@/components/category-icon";
 import { Button } from "@/components/ui/button";
 import { AnimatedCounter } from "@/components/motion/motion-primitives";
+import { DeadlineBadge } from "@/components/public/deadline-countdown";
 import { Adaptive3D } from "@/components/three/Adaptive3D";
 import {
   HeroSceneFallback,
@@ -236,7 +236,6 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
                     const catStyle =
                       (item.categories?.slug && CATEGORY_STYLE_MAP[item.categories.slug]) ||
                       CATEGORY_STYLE_MAP["ieee-pes-updates"];
-                    const dLeft = daysUntil(item.deadline);
                     return (
                       <motion.div
                         key={item.id}
@@ -270,12 +269,7 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
                               <CategoryIcon name={item.categories?.icon} className="h-3 w-3" />
                               {catStyle.shortLabel}
                             </span>
-                            {dLeft !== null && dLeft >= 0 && (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 dark:text-amber-300">
-                                <Clock className="h-3 w-3" aria-hidden="true" />
-                                {dLeft === 0 ? "Today" : `${dLeft}d left`}
-                              </span>
-                            )}
+                            <DeadlineBadge deadline={item.deadline} />
                           </div>
                           <h2 className="mt-2 font-display text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-primary line-clamp-2">
                             {item.title}

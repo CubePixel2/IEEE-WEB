@@ -2,57 +2,19 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { Calendar, Clock, MapPin, Building2, Star, ArrowUpRight } from "lucide-react";
-import { cn, formatDate, daysUntil } from "@/lib/utils";
+import { Calendar, MapPin, Building2, Star, ArrowUpRight } from "lucide-react";
+import { cn, formatDate } from "@/lib/utils";
 import { CATEGORY_STYLE_MAP, type Opportunity } from "@/types/database";
 import { CategoryIcon } from "@/components/category-icon";
 import { BookmarkButton } from "@/components/public/bookmark-button";
+import { ShareButton } from "@/components/public/share-button";
+import { DeadlineBadge } from "@/components/public/deadline-countdown";
 import { Badge } from "@/components/ui/badge";
 
 interface OpportunityCardProps {
   opportunity: Opportunity;
   className?: string;
   onBookmarkChange?: (opportunityId: string, saved: boolean) => void;
-}
-
-function getDeadlineBadge(deadline: string | null) {
-  if (!deadline) return null;
-  const days = daysUntil(deadline);
-  if (days === null) return null;
-
-  if (days < 0) {
-    return {
-      label: "Closed",
-      className:
-        "border-border bg-muted text-muted-foreground",
-    };
-  }
-  if (days === 0) {
-    return {
-      label: "Closes today",
-      className:
-        "border-red-200 bg-red-50 text-red-700 dark:border-red-900/60 dark:bg-red-950/60 dark:text-red-300",
-    };
-  }
-  if (days <= 7) {
-    return {
-      label: days === 1 ? "Closing soon · 1d left" : `Closing soon · ${days}d left`,
-      className:
-        "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/60 dark:text-amber-300",
-    };
-  }
-  if (days <= 30) {
-    return {
-      label: `${days}d left`,
-      className:
-        "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300",
-    };
-  }
-  return {
-    label: `Due ${formatDate(deadline)}`,
-    className:
-      "border-border bg-secondary/70 text-secondary-foreground",
-  };
 }
 
 export function OpportunityCard({ opportunity, className, onBookmarkChange }: OpportunityCardProps) {
@@ -66,7 +28,6 @@ export function OpportunityCard({ opportunity, className, onBookmarkChange }: Op
     shortLabel: cat?.name ?? "Opportunity",
   };
 
-  const deadlineBadge = getDeadlineBadge(opportunity.deadline);
   const visibleTags = (opportunity.tags ?? []).slice(0, 3);
 
   return (
@@ -108,27 +69,24 @@ export function OpportunityCard({ opportunity, className, onBookmarkChange }: Op
               Featured
             </Badge>
           )}
-          {deadlineBadge && (
-            <span
-              className={cn(
-                "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap",
-                deadlineBadge.className
-              )}
-            >
-              <Clock className="h-3 w-3" aria-hidden="true" />
-              {deadlineBadge.label}
-            </span>
-          )}
+          <DeadlineBadge deadline={opportunity.deadline} />
         </div>
 
-        <BookmarkButton
-          opportunityId={opportunity.id}
-          opportunityTitle={opportunity.title}
-          variant="icon"
-          onChange={
-            onBookmarkChange ? (saved) => onBookmarkChange(opportunity.id, saved) : undefined
-          }
-        />
+        <div className="flex shrink-0 items-center gap-1.5">
+          <ShareButton
+            title={opportunity.title}
+            slug={opportunity.slug}
+            variant="icon"
+          />
+          <BookmarkButton
+            opportunityId={opportunity.id}
+            opportunityTitle={opportunity.title}
+            variant="icon"
+            onChange={
+              onBookmarkChange ? (saved) => onBookmarkChange(opportunity.id, saved) : undefined
+            }
+          />
+        </div>
       </div>
 
       {/* Title & Summary */}

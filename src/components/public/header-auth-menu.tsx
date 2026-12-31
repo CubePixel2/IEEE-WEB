@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
+  Bell,
   Bookmark,
   ChevronDown,
   CreditCard,
@@ -13,6 +14,7 @@ import {
   LogOut,
   ShieldCheck,
   Terminal,
+  User as UserIcon,
   Wrench,
 } from "lucide-react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
@@ -139,9 +141,21 @@ export function HeaderAuthMenu({ mobile = false, onNavigate }: { mobile?: boolea
           </div>
         </div>
         <Button asChild variant="outline" size="sm" className="w-full justify-start" onClick={onNavigate}>
+          <Link href="/profile">
+            <UserIcon className="h-4 w-4" />
+            My Profile
+          </Link>
+        </Button>
+        <Button asChild variant="outline" size="sm" className="w-full justify-start" onClick={onNavigate}>
           <Link href="/saved">
             <Bookmark className="h-4 w-4" />
             Saved Opportunities
+          </Link>
+        </Button>
+        <Button asChild variant="outline" size="sm" className="w-full justify-start" onClick={onNavigate}>
+          <Link href="/settings">
+            <Bell className="h-4 w-4" />
+            Email Alerts
           </Link>
         </Button>
         <Button asChild variant="outline" size="sm" className="w-full justify-start" onClick={onNavigate}>
@@ -239,9 +253,21 @@ export function HeaderAuthMenu({ mobile = false, onNavigate }: { mobile?: boolea
           </DropdownMenuPrimitive.Label>
           <DropdownMenuPrimitive.Separator className="my-1 h-px bg-border/70" />
           <DropdownMenuPrimitive.Item asChild>
+            <Link href="/profile" className={menuItemClass}>
+              <UserIcon className="h-4 w-4 text-muted-foreground" />
+              My Profile
+            </Link>
+          </DropdownMenuPrimitive.Item>
+          <DropdownMenuPrimitive.Item asChild>
             <Link href="/saved" className={menuItemClass}>
               <Bookmark className="h-4 w-4 text-muted-foreground" />
               Saved Opportunities
+            </Link>
+          </DropdownMenuPrimitive.Item>
+          <DropdownMenuPrimitive.Item asChild>
+            <Link href="/settings" className={menuItemClass}>
+              <Bell className="h-4 w-4 text-muted-foreground" />
+              Email Alerts
             </Link>
           </DropdownMenuPrimitive.Item>
           <DropdownMenuPrimitive.Item asChild>

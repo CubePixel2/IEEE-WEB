@@ -3,6 +3,8 @@ import { z } from "zod";
 import { getStaffSession } from "@/lib/auth";
 import { checkContentAccess } from "@/lib/subscription";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { sendNewOpportunityAlerts } from "@/lib/newsletter/alerts";
 import {
   getIsoDateOffset,
   parseDeadlineFilter,
@@ -267,6 +269,20 @@ export async function POST(request: Request) {
 
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 400 });
+    }
+
+    if (input.status === "published" && data) {
+      try {
+        const adminSupabase = createAdminClient();
+        if (adminSupabase) {
+          await sendNewOpportunityAlerts({
+            supabase: adminSupabase,
+            opportunity: data as Opportunity,
+          });
+        }
+      } catch (alertErr) {
+        console.error("New opportunity alert dispatch error:", alertErr);
+      }
     }
 
     return NextResponse.json({ item: data }, { status: 201 });

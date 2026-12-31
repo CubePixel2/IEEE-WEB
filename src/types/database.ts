@@ -29,8 +29,23 @@ export interface UserProfile {
   execom_position: string;
   execom_verified: boolean;
   role_reviewed: boolean;
+  email_alerts_enabled?: boolean;
+  email_alert_expiring_enabled?: boolean;
+  email_alert_categories?: string[];
   created_at: string;
   updated_at: string;
+}
+
+export interface EmailAlertLog {
+  id: string;
+  user_id: string | null;
+  recipient_email: string;
+  alert_type: "new_opportunity" | "expiring_soon";
+  opportunity_id: string | null;
+  subject: string;
+  status: "sent" | "simulated" | "failed";
+  error_message: string | null;
+  sent_at: string;
 }
 
 export interface RoleAnnouncement {

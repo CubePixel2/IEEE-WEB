@@ -15,7 +15,8 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import { cn, daysUntil } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { getDeadlineCountdown } from "@/lib/deadline";
 import {
   DEADLINE_OPTIONS,
   getDeadlineLabel,
@@ -363,7 +364,7 @@ export function HomeSearchBar({ categories }: HomeSearchBarProps) {
                   const style =
                     (item.categories?.slug && CATEGORY_STYLE_MAP[item.categories.slug]) ||
                     CATEGORY_STYLE_MAP["ieee-pes-updates"];
-                  const dLeft = daysUntil(item.deadline);
+                  const deadline = getDeadlineCountdown(item.deadline);
                   return (
                     <Link
                       key={item.id}
@@ -383,18 +384,20 @@ export function HomeSearchBar({ categories }: HomeSearchBarProps) {
                           <CategoryIcon name={item.categories?.icon} className="h-3 w-3" />
                           {style.shortLabel}
                         </span>
-                        {dLeft !== null && (
+                        {deadline.status !== "none" && (
                           <span
                             className={cn(
-                              "text-[10.5px] font-semibold",
-                              dLeft < 0
+                              "text-[10.5px] font-semibold tabular-nums whitespace-nowrap",
+                              deadline.status === "expired"
                                 ? "text-muted-foreground"
-                                : dLeft <= 7
+                                : deadline.isUrgent
+                                ? "text-red-600 dark:text-red-300"
+                                : deadline.status === "ending-soon"
                                 ? "text-amber-700 dark:text-amber-300"
                                 : "text-emerald-700 dark:text-emerald-300"
                             )}
                           >
-                            {dLeft < 0 ? "Expired" : dLeft === 0 ? "Today" : `${dLeft}d left`}
+                            {deadline.label}
                           </span>
                         )}
                       </div>

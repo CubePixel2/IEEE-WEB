@@ -2,7 +2,10 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getStaffSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { sendNewOpportunityAlerts } from "@/lib/newsletter/alerts";
 import { getSafeExternalUrl, normalizeUrl } from "@/lib/utils";
+import type { Opportunity } from "@/types/database";
 
 const uuidSchema = z.string().uuid("Invalid opportunity ID.");
 
@@ -92,16 +95,18 @@ export async function PATCH(
 
     const supabase = await createClient();
 
+    let wasAlreadyPublished = false;
     if (parsed.data.status === "published") {
       const { data: current } = await supabase
         .from("opportunities")
-        .select("published_at")
+        .select("published_at, status")
         .eq("id", id)
         .maybeSingle();
 
       if (!current) {
         return NextResponse.json({ error: "Opportunity not found." }, { status: 404 });
       }
+      wasAlreadyPublished = current.status === "published";
       if (!current.published_at) {
         updates.published_at = new Date().toISOString();
       }
@@ -119,6 +124,20 @@ export async function PATCH(
     }
     if (!data) {
       return NextResponse.json({ error: "Opportunity not found." }, { status: 404 });
+    }
+
+    if (parsed.data.status === "published" && !wasAlreadyPublished) {
+      try {
+        const adminSupabase = createAdminClient();
+        if (adminSupabase) {
+          await sendNewOpportunityAlerts({
+            supabase: adminSupabase,
+            opportunity: data as Opportunity,
+          });
+        }
+      } catch (alertErr) {
+        console.error("New opportunity alert dispatch error:", alertErr);
+      }
     }
 
     return NextResponse.json({ item: data });

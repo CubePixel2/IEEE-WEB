@@ -2,8 +2,10 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getStaffSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { sendNewOpportunityAlerts } from "@/lib/newsletter/alerts";
 import { simpleHash, slugify } from "@/lib/utils";
-import type { VerificationQueueItem } from "@/types/database";
+import type { Opportunity, VerificationQueueItem } from "@/types/database";
 
 const uuidSchema = z.string().uuid("Invalid verification queue ID.");
 
@@ -160,6 +162,19 @@ export async function POST(
         { error: `Failed to update queue item: ${updateError.message}` },
         { status: 500 }
       );
+    }
+
+    // Best-effort email alert dispatch to opted-in users (never blocks approval).
+    try {
+      const adminSupabase = createAdminClient();
+      if (adminSupabase) {
+        await sendNewOpportunityAlerts({
+          supabase: adminSupabase,
+          opportunity: opportunity as Opportunity,
+        });
+      }
+    } catch (alertErr) {
+      console.error("New opportunity alert dispatch error:", alertErr);
     }
 
     return NextResponse.json({

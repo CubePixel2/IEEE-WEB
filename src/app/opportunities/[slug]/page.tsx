@@ -17,13 +17,18 @@ import {
 } from "lucide-react";
 import { getOpportunityBySlug, getRelatedOpportunities } from "@/lib/data";
 import { checkContentAccess } from "@/lib/subscription";
-import { cn, formatDate, daysUntil, getSafeExternalUrl } from "@/lib/utils";
+import { cn, formatDate, getSafeExternalUrl } from "@/lib/utils";
 import { CATEGORY_STYLE_MAP } from "@/types/database";
 import { SiteHeader } from "@/components/public/site-header";
 import { SiteFooter } from "@/components/public/site-footer";
 import { OpportunityCard } from "@/components/public/opportunity-card";
-import { CopyLinkButton } from "@/components/public/copy-link-button";
 import { BookmarkButton } from "@/components/public/bookmark-button";
+import { ShareButton, ShareOptionsBar } from "@/components/public/share-button";
+import { TrackCategoryView } from "@/components/public/track-category-view";
+import {
+  DeadlineBadge,
+  DeadlineCountdownPanel,
+} from "@/components/public/deadline-countdown";
 import { ContentLockOverlay } from "@/components/public/content-lock-overlay";
 import { NewsletterForm } from "@/components/public/newsletter-form";
 import { CategoryIcon } from "@/components/category-icon";
@@ -56,37 +61,6 @@ export async function generateMetadata({
   };
 }
 
-function getDeadlineMeta(deadline: string | null) {
-  if (!deadline) return null;
-  const d = daysUntil(deadline);
-  if (d === null) return null;
-  if (d < 0) {
-    return {
-      label: "Deadline passed",
-      className: "border-border bg-muted text-muted-foreground",
-    };
-  }
-  if (d === 0) {
-    return {
-      label: "Closes today",
-      className:
-        "border-red-200 bg-red-50 text-red-700 dark:border-red-900/60 dark:bg-red-950/60 dark:text-red-300",
-    };
-  }
-  if (d <= 7) {
-    return {
-      label: d === 1 ? "Closing tomorrow" : `Closing soon · ${d} days left`,
-      className:
-        "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/60 dark:text-amber-300",
-    };
-  }
-  return {
-    label: `${d} days remaining`,
-    className:
-      "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300",
-  };
-}
-
 export default async function OpportunityDetailPage({
   params,
 }: OpportunityDetailPageProps) {
@@ -106,7 +80,6 @@ export default async function OpportunityDetailPage({
     (cat?.slug && CATEGORY_STYLE_MAP[cat.slug]) || CATEGORY_STYLE_MAP["ieee-pes-updates"];
   // Never expose external application link when content is locked.
   const safeSourceUrl = access.canViewFull ? getSafeExternalUrl(opp.source_url) : null;
-  const deadlineMeta = getDeadlineMeta(opp.deadline);
 
   const infoCards = [
     {
@@ -133,6 +106,7 @@ export default async function OpportunityDetailPage({
 
   return (
     <div className="flex min-h-screen flex-col">
+      <TrackCategoryView categorySlug={cat?.slug} />
       <SiteHeader />
 
       <main id="main-content" className="flex-1">
@@ -198,17 +172,7 @@ export default async function OpportunityDetailPage({
                 </Badge>
               )}
 
-              {deadlineMeta && (
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold",
-                    deadlineMeta.className
-                  )}
-                >
-                  <Clock className="h-3 w-3" aria-hidden="true" />
-                  {deadlineMeta.label}
-                </span>
-              )}
+              <DeadlineBadge deadline={opp.deadline} size="md" />
 
               <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 bg-emerald-50/70 px-2.5 py-0.5 text-xs font-medium text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
                 <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
@@ -255,7 +219,7 @@ export default async function OpportunityDetailPage({
                 opportunityTitle={opp.title}
                 variant="button"
               />
-              <CopyLinkButton title={opp.title} />
+              <ShareButton title={opp.title} slug={opp.slug} variant="button" />
               <Button asChild variant="ghost" size="sm" className="text-muted-foreground">
                 <Link href={cat ? `/category/${cat.slug}` : "/opportunities"}>
                   <ArrowLeft className="h-4 w-4" />
@@ -271,6 +235,9 @@ export default async function OpportunityDetailPage({
           <div className="grid gap-10 lg:grid-cols-12">
             {/* Main Column */}
             <div className="lg:col-span-8 space-y-8">
+              {/* Prominent Live Deadline Countdown */}
+              <DeadlineCountdownPanel deadline={opp.deadline} />
+
               {/* Metadata Cards */}
               {infoCards.length > 0 && (
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -367,6 +334,11 @@ export default async function OpportunityDetailPage({
                   reason={access.reason}
                 />
               )}
+
+              {/* Direct Share Bar (always visible to all visitors) */}
+              <div className="liquid-glass-panel rounded-2xl px-5 py-3.5">
+                <ShareOptionsBar title={opp.title} slug={opp.slug} />
+              </div>
             </div>
 
             {/* Sidebar Mini Newsletter CTA */}

@@ -8,6 +8,9 @@ const updateProfileSchema = z.object({
   college: z.string().trim().max(160).optional(),
   ieee_member_id: z.string().trim().max(60).optional(),
   execom_position: z.string().trim().max(120).optional(),
+  email_alerts_enabled: z.boolean().optional(),
+  email_alert_expiring_enabled: z.boolean().optional(),
+  email_alert_categories: z.array(z.string().uuid()).max(20).optional(),
 });
 
 export async function GET() {

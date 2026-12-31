@@ -6,6 +6,8 @@ import {
   Bot,
   CheckCircle2,
   Layers,
+  Sparkles,
+  TrendingUp,
 } from "lucide-react";
 import {
   getCategories,
@@ -13,6 +15,7 @@ import {
   getOpportunities,
   getPublicStats,
 } from "@/lib/data";
+import { getRecommendedOpportunities } from "@/lib/recommendations";
 import { cn, formatDate } from "@/lib/utils";
 import { SiteHeader } from "@/components/public/site-header";
 import { SiteFooter } from "@/components/public/site-footer";
@@ -55,11 +58,12 @@ const WORKFLOW_STEPS = [
 ];
 
 export default async function HomePage() {
-  const [categories, featured, latestResult, stats] = await Promise.all([
+  const [categories, featured, latestResult, stats, recommendations] = await Promise.all([
     getCategories(),
     getFeaturedOpportunities(5),
     getOpportunities({ page: 1, pageSize: 6, sort: "newest" }),
     getPublicStats(),
+    getRecommendedOpportunities({ limit: 6 }),
   ]);
 
   const featuredGrid = featured.slice(0, 3);
@@ -148,6 +152,54 @@ export default async function HomePage() {
                   </div>
                 ))}
               </div>
+            </div>
+          </section>
+        )}
+
+        {/* Recommended for You (logged-in) / Trending Opportunities (guests) */}
+        {recommendations.items.length > 0 && (
+          <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-16 lg:px-8">
+            <div
+              data-aos="fade-up"
+              suppressHydrationWarning
+              className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+            >
+              <div>
+                <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
+                  {recommendations.isPersonalized ? (
+                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  {recommendations.eyebrow}
+                </p>
+                <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                  {recommendations.heading}
+                </h2>
+                <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">
+                  {recommendations.description}
+                </p>
+              </div>
+              <Button asChild variant="outline" size="sm" className="w-fit">
+                <Link href={recommendations.viewAllHref}>
+                  {recommendations.viewAllLabel}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </Button>
+            </div>
+
+            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {recommendations.items.map((opp, idx) => (
+                <div
+                  key={opp.id}
+                  data-aos="fade-up"
+                  data-aos-delay={(idx % 3) * 80}
+                  suppressHydrationWarning
+                  className="h-full"
+                >
+                  <OpportunityCard opportunity={opp} />
+                </div>
+              ))}
             </div>
           </section>
         )}
