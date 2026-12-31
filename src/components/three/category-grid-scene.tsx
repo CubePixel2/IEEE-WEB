@@ -57,7 +57,8 @@ function FloatingPoly({
   pointerRef,
   isDark,
   reducedMotion,
-}: FloatingPolyProps & { reducedMotion: boolean }) {
+  isMedium,
+}: FloatingPolyProps & { reducedMotion: boolean; isMedium: boolean }) {
   const meshRef = React.useRef<THREE.Mesh>(null);
 
   useFrame((state, rawDelta) => {
@@ -78,8 +79,8 @@ function FloatingPoly({
       {geometry === "octa" && <octahedronGeometry args={[0.62, 0]} />}
       {geometry === "ico" && <icosahedronGeometry args={[0.58, 0]} />}
       {geometry === "dodeca" && <dodecahedronGeometry args={[0.56, 0]} />}
-      {geometry === "torus" && <torusGeometry args={[0.45, 0.14, 12, 32]} />}
-      {geometry === "knot" && <torusKnotGeometry args={[0.36, 0.11, 48, 8]} />}
+      {geometry === "torus" && <torusGeometry args={[0.45, 0.14, isMedium ? 8 : 12, isMedium ? 20 : 32]} />}
+      {geometry === "knot" && <torusKnotGeometry args={[0.36, 0.11, isMedium ? 28 : 48, 8]} />}
       <meshStandardMaterial
         color={color}
         wireframe
@@ -96,18 +97,23 @@ function CategoryAmbientGroup({
   isDark,
   pointerRef,
   reducedMotion,
+  quality,
 }: {
   isDark: boolean;
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
   reducedMotion: boolean;
+  quality: "high" | "medium";
 }) {
-  const shapes: Omit<FloatingPolyProps, "pointerRef" | "isDark">[] = [
+  const isMedium = quality === "medium";
+  const allShapes: Omit<FloatingPolyProps, "pointerRef" | "isDark">[] = [
     { position: [-5.1, 0.25, -0.8], color: isDark ? "#38bdf8" : "#00629B", geometry: "octa", speed: 0.34, phase: 0.0, scale: 1.05 },
     { position: [-2.55, -0.35, -1.2], color: isDark ? "#2dd4bf" : "#0f766e", geometry: "ico", speed: 0.28, phase: 1.3, scale: 0.95 },
     { position: [0.05, 0.35, -1.4], color: isDark ? "#fbbf24" : "#b45309", geometry: "dodeca", speed: 0.3, phase: 2.4, scale: 0.92 },
     { position: [2.65, -0.3, -1.1], color: isDark ? "#a78bfa" : "#6d28d9", geometry: "torus", speed: 0.36, phase: 3.5, scale: 0.96 },
     { position: [5.15, 0.2, -0.9], color: isDark ? "#fb7185" : "#be185d", geometry: "knot", speed: 0.26, phase: 4.8, scale: 0.9 },
   ];
+  // Medium tier renders 3 balanced geometric shapes for lighter GPU load.
+  const shapes = isMedium ? [allShapes[0], allShapes[2], allShapes[3]] : allShapes;
 
   return (
     <>
@@ -120,6 +126,7 @@ function CategoryAmbientGroup({
           pointerRef={pointerRef}
           isDark={isDark}
           reducedMotion={reducedMotion}
+          isMedium={isMedium}
         />
       ))}
     </>
@@ -128,6 +135,8 @@ function CategoryAmbientGroup({
 
 export interface CategoryGridSceneProps {
   className?: string;
+  /** Rendering quality tier supplied by Adaptive3D ("high" | "medium"). */
+  quality?: "high" | "medium";
   /** Optional reduced-motion override supplied by Adaptive3D. */
   reducedMotionOverride?: boolean;
   /** Optional callback fired if the WebGL context is lost at runtime. */
@@ -136,10 +145,12 @@ export interface CategoryGridSceneProps {
 
 export default function CategoryGridScene({
   className,
+  quality = "high",
   reducedMotionOverride,
   onContextLost,
 }: CategoryGridSceneProps) {
   const isDark = useIsDarkMode();
+  const isMedium = quality === "medium";
   const [contextLost, setContextLost] = React.useState(false);
   const pointerRef = React.useRef({ x: 0, y: 0 });
   const reducedMotion = reducedMotionOverride ?? false;
@@ -164,9 +175,10 @@ export default function CategoryGridScene({
         className={cn("pointer-events-none select-none overflow-hidden", className)}
       >
         <Canvas
+          key={quality}
           camera={{ position: [0, 0, 5.2], fov: 46 }}
-          dpr={[1, 1.5]}
-          gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
+          dpr={isMedium ? [1, 1] : [1, 1.5]}
+          gl={{ alpha: true, antialias: !isMedium, powerPreference: "low-power" }}
           className="h-full w-full"
           onCreated={({ gl }) => {
             gl.domElement.addEventListener(
@@ -184,6 +196,7 @@ export default function CategoryGridScene({
             isDark={isDark}
             pointerRef={pointerRef}
             reducedMotion={reducedMotion}
+            quality={quality}
           />
         </Canvas>
       </div>

@@ -139,8 +139,11 @@ export function Adaptive3D<P extends object = Record<string, never>>({
 
   const forwardedProps = {
     ...(componentProps ?? ({} as P)),
+    quality: capabilities.quality === "medium" ? "medium" : "high",
     reducedMotionOverride:
-      capabilities.override === "high" ? false : capabilities.prefersReducedMotion,
+      capabilities.override === "high" || capabilities.override === "medium"
+        ? false
+        : capabilities.prefersReducedMotion,
     onContextLost: () => setContextLost(true),
   } as P;
 

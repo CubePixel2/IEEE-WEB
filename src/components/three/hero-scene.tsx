@@ -138,11 +138,18 @@ interface NetworkCoreProps {
   reducedMotion: boolean;
 }
 
-function AmbientStarfield({ palette, reducedMotion }: { palette: ScenePalette; reducedMotion: boolean }) {
+function AmbientStarfield({
+  palette,
+  reducedMotion,
+  count,
+}: {
+  palette: ScenePalette;
+  reducedMotion: boolean;
+  count: number;
+}) {
   const pointsRef = React.useRef<THREE.Points>(null);
 
   const geometry = React.useMemo(() => {
-    const count = 140;
     const positions = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
       // Deterministic pseudo-random distribution spanning wide across the hero
@@ -157,7 +164,7 @@ function AmbientStarfield({ palette, reducedMotion }: { palette: ScenePalette; r
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     return geo;
-  }, []);
+  }, [count]);
 
   React.useEffect(() => {
     return () => geometry.dispose();
@@ -173,7 +180,7 @@ function AmbientStarfield({ palette, reducedMotion }: { palette: ScenePalette; r
   return (
     <points ref={pointsRef} geometry={geometry}>
       <pointsMaterial
-        size={0.055}
+        size={count < 80 ? 0.07 : 0.055}
         color={palette.nodePrimary}
         transparent
         opacity={0.55}
@@ -183,7 +190,13 @@ function AmbientStarfield({ palette, reducedMotion }: { palette: ScenePalette; r
   );
 }
 
-function IeeeNetworkCore({ palette, pointerRef, reducedMotion }: NetworkCoreProps) {
+function IeeeNetworkCore({
+  palette,
+  pointerRef,
+  reducedMotion,
+  quality,
+}: NetworkCoreProps & { quality: "high" | "medium" }) {
+  const isMedium = quality === "medium";
   const rootRef = React.useRef<THREE.Group>(null);
   const outerWireRef = React.useRef<THREE.Mesh>(null);
   const innerCoreRef = React.useRef<THREE.Mesh>(null);
@@ -191,7 +204,10 @@ function IeeeNetworkCore({ palette, pointerRef, reducedMotion }: NetworkCoreProp
   const ringTwoRef = React.useRef<THREE.Group>(null);
   const constellationRef = React.useRef<THREE.Group>(null);
 
-  const { nodes, lineGeometry } = React.useMemo(() => buildConstellation(16, 2.05), []);
+  const { nodes, lineGeometry } = React.useMemo(
+    () => buildConstellation(isMedium ? 8 : 16, 2.05),
+    [isMedium]
+  );
 
   React.useEffect(() => {
     return () => {
@@ -250,13 +266,20 @@ function IeeeNetworkCore({ palette, pointerRef, reducedMotion }: NetworkCoreProp
     }
   });
 
+  const ringSegments = isMedium ? 64 : 128;
+  const sphereSegments = isMedium ? 8 : 12;
+
   return (
     <group>
-      <AmbientStarfield palette={palette} reducedMotion={reducedMotion} />
+      <AmbientStarfield
+        palette={palette}
+        reducedMotion={reducedMotion}
+        count={isMedium ? 42 : 140}
+      />
       <group ref={rootRef} scale={1.12}>
       {/* Central wireframe geodesic icosahedron crystal */}
       <mesh ref={outerWireRef}>
-        <icosahedronGeometry args={[1.08, 1]} />
+        <icosahedronGeometry args={[1.08, isMedium ? 0 : 1]} />
         <meshStandardMaterial
           color={palette.coreWire}
           emissive={palette.coreEmissive}
@@ -267,26 +290,38 @@ function IeeeNetworkCore({ palette, pointerRef, reducedMotion }: NetworkCoreProp
         />
       </mesh>
 
-      {/* Translucent luminous inner crystal core */}
+      {/* Translucent luminous inner crystal core (skip heavy transmission pass on medium tier) */}
       <mesh ref={innerCoreRef}>
         <icosahedronGeometry args={[0.64, 0]} />
-        <meshPhysicalMaterial
-          color={palette.coreFill}
-          emissive={palette.coreEmissive}
-          emissiveIntensity={0.45}
-          roughness={0.18}
-          metalness={0.25}
-          transmission={0.35}
-          transparent
-          opacity={0.58}
-        />
+        {isMedium ? (
+          <meshStandardMaterial
+            color={palette.coreFill}
+            emissive={palette.coreEmissive}
+            emissiveIntensity={0.48}
+            roughness={0.25}
+            metalness={0.2}
+            transparent
+            opacity={0.58}
+          />
+        ) : (
+          <meshPhysicalMaterial
+            color={palette.coreFill}
+            emissive={palette.coreEmissive}
+            emissiveIntensity={0.45}
+            roughness={0.18}
+            metalness={0.25}
+            transmission={0.35}
+            transparent
+            opacity={0.58}
+          />
+        )}
       </mesh>
 
       {/* Orbital Energy Ring 1 — Electric Cyan */}
       <group rotation={[Math.PI * 0.36, Math.PI * 0.18, 0]}>
         <group ref={ringOneRef}>
           <mesh>
-            <torusGeometry args={[1.62, 0.018, 16, 128]} />
+            <torusGeometry args={[1.62, 0.018, isMedium ? 10 : 16, ringSegments]} />
             <meshStandardMaterial
               color={palette.ringPrimary}
               emissive={palette.ringPrimary}
@@ -297,21 +332,23 @@ function IeeeNetworkCore({ palette, pointerRef, reducedMotion }: NetworkCoreProp
           </mesh>
           {/* Traveling node bead */}
           <mesh position={[1.62, 0, 0]}>
-            <sphereGeometry args={[0.075, 16, 16]} />
+            <sphereGeometry args={[0.075, sphereSegments, sphereSegments]} />
             <meshStandardMaterial
               color={palette.ringPrimary}
               emissive={palette.ringPrimary}
               emissiveIntensity={1.6}
             />
           </mesh>
-          <mesh position={[-1.62, 0, 0]}>
-            <sphereGeometry args={[0.048, 16, 16]} />
-            <meshStandardMaterial
-              color={palette.nodePrimary}
-              emissive={palette.ringPrimary}
-              emissiveIntensity={1.2}
-            />
-          </mesh>
+          {!isMedium && (
+            <mesh position={[-1.62, 0, 0]}>
+              <sphereGeometry args={[0.048, 16, 16]} />
+              <meshStandardMaterial
+                color={palette.nodePrimary}
+                emissive={palette.ringPrimary}
+                emissiveIntensity={1.2}
+              />
+            </mesh>
+          )}
         </group>
       </group>
 
@@ -319,7 +356,7 @@ function IeeeNetworkCore({ palette, pointerRef, reducedMotion }: NetworkCoreProp
       <group rotation={[-Math.PI * 0.32, Math.PI * 0.44, Math.PI * 0.15]}>
         <group ref={ringTwoRef}>
           <mesh>
-            <torusGeometry args={[1.92, 0.015, 16, 128]} />
+            <torusGeometry args={[1.92, 0.015, isMedium ? 10 : 16, ringSegments]} />
             <meshStandardMaterial
               color={palette.ringSecondary}
               emissive={palette.ringSecondary}
@@ -330,7 +367,7 @@ function IeeeNetworkCore({ palette, pointerRef, reducedMotion }: NetworkCoreProp
           </mesh>
           {/* Traveling PES emerald node bead */}
           <mesh position={[0, 1.92, 0]}>
-            <sphereGeometry args={[0.07, 16, 16]} />
+            <sphereGeometry args={[0.07, sphereSegments, sphereSegments]} />
             <meshStandardMaterial
               color={palette.nodeAccent}
               emissive={palette.ringSecondary}
@@ -340,19 +377,21 @@ function IeeeNetworkCore({ palette, pointerRef, reducedMotion }: NetworkCoreProp
         </group>
       </group>
 
-      {/* Orbital Energy Ring 3 — Deep IEEE Blue halo */}
-      <group rotation={[Math.PI * 0.52, -Math.PI * 0.25, Math.PI * 0.08]}>
-        <mesh>
-          <torusGeometry args={[2.28, 0.01, 12, 128]} />
-          <meshStandardMaterial
-            color={palette.coreWire}
-            emissive={palette.coreEmissive}
-            emissiveIntensity={0.45}
-            transparent
-            opacity={0.38}
-          />
-        </mesh>
-      </group>
+      {/* Orbital Energy Ring 3 — Deep IEEE Blue halo (high tier only) */}
+      {!isMedium && (
+        <group rotation={[Math.PI * 0.52, -Math.PI * 0.25, Math.PI * 0.08]}>
+          <mesh>
+            <torusGeometry args={[2.28, 0.01, 12, 128]} />
+            <meshStandardMaterial
+              color={palette.coreWire}
+              emissive={palette.coreEmissive}
+              emissiveIntensity={0.45}
+              transparent
+              opacity={0.38}
+            />
+          </mesh>
+        </group>
+      )}
 
       {/* Constellation of orbiting network nodes & subtle connecting edges */}
       <group ref={constellationRef}>
@@ -366,7 +405,7 @@ function IeeeNetworkCore({ palette, pointerRef, reducedMotion }: NetworkCoreProp
 
         {nodes.map((node, i) => (
           <mesh key={i} position={node.position}>
-            <sphereGeometry args={[node.radius, 12, 12]} />
+            <sphereGeometry args={[node.radius, sphereSegments, sphereSegments]} />
             <meshStandardMaterial
               color={node.isAccent ? palette.nodeAccent : palette.nodePrimary}
               emissive={node.isAccent ? palette.ringSecondary : palette.ringPrimary}
@@ -409,6 +448,8 @@ class SceneErrorBoundary extends React.Component<
 
 export interface HeroSceneProps {
   className?: string;
+  /** Rendering quality tier supplied by Adaptive3D ("high" | "medium"). */
+  quality?: "high" | "medium";
   /** Optional reduced-motion override supplied by Adaptive3D. */
   reducedMotionOverride?: boolean;
   /** Optional callback fired if the WebGL context is lost at runtime. */
@@ -417,10 +458,12 @@ export interface HeroSceneProps {
 
 export function HeroScene({
   className,
+  quality = "high",
   reducedMotionOverride,
   onContextLost,
 }: HeroSceneProps) {
   const isDark = useIsDarkMode();
+  const isMedium = quality === "medium";
   const detectedReducedMotion = usePrefersReducedMotion();
   const reducedMotion = reducedMotionOverride ?? detectedReducedMotion;
   const [contextLost, setContextLost] = React.useState(false);
@@ -452,10 +495,15 @@ export function HeroScene({
         className={cn("pointer-events-none relative h-full w-full select-none", className)}
       >
         <Canvas
-          dpr={[1, 1.5]}
+          key={quality}
+          dpr={isMedium ? [1, 1.15] : [1, 1.5]}
           frameloop="always"
           camera={{ position: [0, 0, 5.4], fov: 44 }}
-          gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+          gl={{
+            antialias: !isMedium,
+            alpha: true,
+            powerPreference: isMedium ? "default" : "high-performance",
+          }}
           style={{ background: "transparent" }}
           onCreated={({ gl }) => {
             gl.domElement.addEventListener(
@@ -485,6 +533,7 @@ export function HeroScene({
             palette={palette}
             pointerRef={pointerRef}
             reducedMotion={reducedMotion}
+            quality={quality}
           />
         </Canvas>
       </div>
