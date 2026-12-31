@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Download, Share, X } from "lucide-react";
+import { Download, Monitor, Share, Smartphone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -16,14 +16,14 @@ const DISMISS_KEY = "ieee_hub_pwa_dismissed_at";
 const DISMISS_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
 
 interface PwaContextValue {
-  canInstall: boolean;
+  canNativePrompt: boolean;
   isIosSafari: boolean;
   isInstalled: boolean;
-  promptInstall: () => Promise<"accepted" | "dismissed" | "ios" | "unavailable">;
+  promptInstall: () => Promise<"accepted" | "dismissed" | "guide" | "unavailable">;
 }
 
 const PwaContext = React.createContext<PwaContextValue>({
-  canInstall: false,
+  canNativePrompt: false,
   isIosSafari: false,
   isInstalled: false,
   promptInstall: async () => "unavailable",
@@ -57,14 +57,14 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
   const [isInstalled, setIsInstalled] = React.useState(false);
   const [isIosSafari, setIsIosSafari] = React.useState(false);
   const [bannerDismissed, setBannerDismissed] = React.useState(true);
-  const [showIosGuide, setShowIosGuide] = React.useState(false);
+  const [showGuide, setShowGuide] = React.useState(false);
 
   React.useEffect(() => {
     const standalone = detectStandalone();
     setIsInstalled(standalone);
     setIsIosSafari(!standalone && detectIosSafari());
 
-    // Respect prior dismissal for 7 days.
+    // Respect prior banner dismissal for 7 days.
     try {
       const dismissedAt = Number(window.localStorage.getItem(DISMISS_KEY) || "0");
       setBannerDismissed(
@@ -96,7 +96,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
     const onAppInstalled = () => {
       setIsInstalled(true);
       setDeferredPrompt(null);
-      setShowIosGuide(false);
+      setShowGuide(false);
     };
 
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
@@ -120,15 +120,13 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
         }
         return choice.outcome;
       } catch {
-        return "unavailable" as const;
+        setShowGuide(true);
+        return "guide" as const;
       }
     }
-    if (isIosSafari) {
-      setShowIosGuide(true);
-      return "ios" as const;
-    }
-    return "unavailable" as const;
-  }, [deferredPrompt, isInstalled, isIosSafari]);
+    setShowGuide(true);
+    return "guide" as const;
+  }, [deferredPrompt, isInstalled]);
 
   const dismissBanner = () => {
     setBannerDismissed(true);
@@ -139,12 +137,13 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const canInstall = !isInstalled && (Boolean(deferredPrompt) || isIosSafari);
-  const showBanner = canInstall && !bannerDismissed && !showIosGuide;
+  const canNativePrompt = !isInstalled && Boolean(deferredPrompt);
+  const showBanner =
+    !isInstalled && (canNativePrompt || isIosSafari) && !bannerDismissed && !showGuide;
 
   const value = React.useMemo(
-    () => ({ canInstall, isIosSafari, isInstalled, promptInstall }),
-    [canInstall, isIosSafari, isInstalled, promptInstall]
+    () => ({ canNativePrompt, isIosSafari, isInstalled, promptInstall }),
+    [canNativePrompt, isIosSafari, isInstalled, promptInstall]
   );
 
   return (
@@ -197,14 +196,14 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
         )}
       </AnimatePresence>
 
-      {/* Lightweight iOS Safari Home Screen guide */}
+      {/* Install instructions modal (iOS Safari + browsers before native prompt fires) */}
       <AnimatePresence>
-        {showIosGuide && (
+        {showGuide && (
           <motion.div
             initial={prefersReducedMotion ? undefined : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-            onClick={() => setShowIosGuide(false)}
+            onClick={() => setShowGuide(false)}
             className="fixed inset-0 z-[80] flex items-end justify-center bg-slate-950/50 p-4 backdrop-blur-xs sm:items-center"
           >
             <motion.div
@@ -223,45 +222,69 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
                   />
                   <div>
                     <h2 className="font-display text-base font-bold text-foreground">
-                      Install IEEE Hub on iOS
+                      Install IEEE Kerala Hub
                     </h2>
                     <p className="text-xs text-muted-foreground">
-                      Add it to your Home Screen
+                      Open like a native app with offline support
                     </p>
                   </div>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setShowIosGuide(false)}
+                  onClick={() => setShowGuide(false)}
                   aria-label="Close instructions"
                   className="rounded-lg p-1 text-muted-foreground hover:bg-muted cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <ol className="space-y-2.5 text-sm text-foreground/90">
-                <li className="flex items-center gap-2.5">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/12 text-xs font-bold text-primary">
-                    1
-                  </span>
-                  <span>
-                    Tap the <Share className="inline h-4 w-4 text-primary" />{" "}
-                    <strong>Share</strong> button in Safari.
-                  </span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/12 text-xs font-bold text-primary">
-                    2
-                  </span>
-                  <span>
-                    Select <strong>Add to Home Screen</strong>.
-                  </span>
-                </li>
-              </ol>
+
+              {isIosSafari ? (
+                <ol className="space-y-2.5 text-sm text-foreground/90">
+                  <li className="flex items-center gap-2.5">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/12 text-xs font-bold text-primary">
+                      1
+                    </span>
+                    <span>
+                      Tap the <Share className="inline h-4 w-4 text-primary" />{" "}
+                      <strong>Share</strong> button in Safari.
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/12 text-xs font-bold text-primary">
+                      2
+                    </span>
+                    <span>
+                      Select <strong>Add to Home Screen</strong>.
+                    </span>
+                  </li>
+                </ol>
+              ) : (
+                <div className="space-y-3 text-sm text-foreground/90">
+                  <div className="flex items-start gap-2.5 rounded-2xl border border-border/70 bg-white/45 p-3 dark:bg-[#0d1f38]/50">
+                    <Monitor className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <p className="text-xs leading-relaxed">
+                      <strong>Desktop (Chrome / Edge / Brave):</strong> Click the{" "}
+                      <Download className="inline h-3.5 w-3.5 text-primary" />{" "}
+                      <strong>Install</strong> icon inside your browser address bar or menu →{" "}
+                      <strong>Install IEEE Hub</strong>.
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-2.5 rounded-2xl border border-border/70 bg-white/45 p-3 dark:bg-[#0d1f38]/50">
+                    <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    <p className="text-xs leading-relaxed">
+                      <strong>Mobile (Android / iOS):</strong> Open the browser menu (⋮ or{" "}
+                      <Share className="inline h-3.5 w-3.5 text-primary" />) and tap{" "}
+                      <strong>Add to Home Screen / Install app</strong>.
+                    </p>
+                  </div>
+                </div>
+              )}
+
               <Button
                 type="button"
                 className="w-full"
-                onClick={() => setShowIosGuide(false)}
+                onClick={() => setShowGuide(false)}
               >
                 Got it
               </Button>
@@ -274,21 +297,26 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * Reusable "Install App" button shown only when installation is supported
- * and the app is not already running in standalone mode.
+ * Visible "Install App" button shown whenever the site is not already running
+ * in standalone installed mode. Launches the native prompt immediately when ready,
+ * or opens a clean browser-specific install guide otherwise.
  */
 export function InstallAppButton({
   className,
   size = "sm",
   variant = "outline",
+  label = "Install App",
+  iconOnlyOnMobile = false,
 }: {
   className?: string;
   size?: "sm" | "default";
   variant?: "outline" | "default" | "ghost";
+  label?: string;
+  iconOnlyOnMobile?: boolean;
 }) {
-  const { canInstall, promptInstall } = usePwaInstall();
+  const { isInstalled, promptInstall } = usePwaInstall();
 
-  if (!canInstall) return null;
+  if (isInstalled) return null;
 
   return (
     <Button
@@ -296,10 +324,12 @@ export function InstallAppButton({
       size={size}
       variant={variant}
       onClick={() => void promptInstall()}
-      className={cn("gap-1.5", className)}
+      aria-label={label}
+      title="Install IEEE Kerala Hub"
+      className={cn("gap-1.5 cursor-pointer", className)}
     >
-      <Download className="h-3.5 w-3.5" aria-hidden="true" />
-      Install App
+      <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <span className={cn(iconOnlyOnMobile && "hidden sm:inline")}>{label}</span>
     </Button>
   );
 }
