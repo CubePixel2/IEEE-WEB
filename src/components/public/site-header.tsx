@@ -82,13 +82,14 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 w-full transition-all duration-300",
-        scrolled ? "liquid-glass liquid-glass-scrolled" : "liquid-glass",
-        "rounded-none border-x-0 border-t-0"
-      )}
-    >
+    <>
+      <header
+        className={cn(
+          "fixed top-0 left-0 right-0 z-50 w-full transition-shadow duration-300",
+          scrolled ? "liquid-glass liquid-glass-scrolled" : "liquid-glass",
+          "rounded-none border-x-0 border-t-0"
+        )}
+      >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link
@@ -210,7 +211,7 @@ export function SiteHeader() {
                       animate={{ opacity: 1 }}
                       exit={prefersReducedMotion ? undefined : { opacity: 0 }}
                       transition={{ duration: 0.2 }}
-                      className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-xs"
+                      className="fixed inset-0 z-[60] bg-slate-950/55 backdrop-blur-xs"
                     />
                   </DialogPrimitive.Overlay>
                   <DialogPrimitive.Content asChild forceMount aria-label="Navigation menu">
@@ -223,7 +224,7 @@ export function SiteHeader() {
                         stiffness: 340,
                         damping: 32,
                       }}
-                      className="liquid-glass fixed inset-y-2 right-2 z-50 flex w-[min(21rem,88vw)] flex-col rounded-3xl p-5 shadow-2xl focus:outline-none"
+                      className="liquid-glass fixed inset-y-2 right-2 z-[70] flex w-[min(21rem,88vw)] flex-col rounded-3xl p-5 shadow-2xl focus:outline-none"
                     >
                       <div className="flex items-center justify-between border-b border-border pb-4">
                         <div className="flex items-center gap-2.5">
@@ -300,5 +301,8 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
+    {/* Spacer reserves exact header height in normal flow so pages never shift */}
+    <div aria-hidden="true" className="h-16 shrink-0" />
+    </>
   );
 }

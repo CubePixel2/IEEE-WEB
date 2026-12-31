@@ -32,7 +32,7 @@ export function ScrollProgressBar({ className }: { className?: string }) {
       aria-hidden="true"
       style={{ scaleX }}
       className={cn(
-        "pointer-events-none fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left",
+        "pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2.5px] origin-left",
         "bg-gradient-to-r from-[#00629B] via-[#38bdf8] to-[#10b981]",
         "shadow-[0_0_10px_rgba(56,189,248,0.55)]",
         className

@@ -48,6 +48,20 @@ export interface EmailAlertLog {
   sent_at: string;
 }
 
+export interface SuccessStory {
+  id: string;
+  student_name: string;
+  college: string;
+  achievement: string;
+  quote: string;
+  is_featured: boolean;
+  is_published: boolean;
+  display_order: number;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface RoleAnnouncement {
   id: string;
   title: string;

@@ -195,7 +195,7 @@ export function ShareButton({
     );
 
   return (
-    <DropdownMenu.Root open={open} onOpenChange={setOpen}>
+    <DropdownMenu.Root modal={false} open={open} onOpenChange={setOpen}>
       <DropdownMenu.Trigger asChild>
         <motion.button
           type="button"
@@ -221,9 +221,10 @@ export function ShareButton({
         <DropdownMenu.Content
           align="end"
           sideOffset={8}
+          collisionPadding={12}
           onClick={stopLinkNavigation}
           onPointerDownOutside={(e) => e.stopPropagation()}
-          className="liquid-glass-modal z-50 min-w-[196px] rounded-2xl p-1.5 text-foreground animate-in fade-in-0 zoom-in-95"
+          className="liquid-glass-modal z-[60] min-w-[196px] rounded-2xl p-1.5 text-foreground animate-in fade-in-0 zoom-in-95"
         >
           <div className="px-2.5 py-1.5">
             <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">

@@ -15,6 +15,7 @@ const QUICK_LINKS = [
   { href: "/saved", label: "Saved Opportunities" },
   { href: "/opportunities?upcoming=true", label: "Upcoming Deadlines" },
   { href: "/opportunities?sort=popular", label: "Most Viewed" },
+  { href: "/success-stories", label: "Success Stories" },
   { href: "/newsletter", label: "Weekly Digest" },
   { href: "/about", label: "About Us" },
 ];

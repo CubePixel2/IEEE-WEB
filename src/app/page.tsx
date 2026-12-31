@@ -14,6 +14,7 @@ import {
   getFeaturedOpportunities,
   getOpportunities,
   getPublicStats,
+  getSuccessStories,
 } from "@/lib/data";
 import { getRecommendedOpportunities } from "@/lib/recommendations";
 import { cn, formatDate } from "@/lib/utils";
@@ -23,6 +24,7 @@ import { AnimatedHero } from "@/components/public/animated-hero";
 import { AnimatedCategoryCards } from "@/components/public/animated-category-cards";
 import { HomeSearchBar } from "@/components/public/home-search-bar";
 import { OpportunityCard } from "@/components/public/opportunity-card";
+import { SuccessStoriesSection } from "@/components/public/success-stories-section";
 import { NewsletterForm } from "@/components/public/newsletter-form";
 import { ScrollProgressBar } from "@/components/motion/motion-primitives";
 import { Button } from "@/components/ui/button";
@@ -58,13 +60,15 @@ const WORKFLOW_STEPS = [
 ];
 
 export default async function HomePage() {
-  const [categories, featured, latestResult, stats, recommendations] = await Promise.all([
-    getCategories(),
-    getFeaturedOpportunities(5),
-    getOpportunities({ page: 1, pageSize: 6, sort: "newest" }),
-    getPublicStats(),
-    getRecommendedOpportunities({ limit: 6 }),
-  ]);
+  const [categories, featured, latestResult, stats, recommendations, successStories] =
+    await Promise.all([
+      getCategories(),
+      getFeaturedOpportunities(5),
+      getOpportunities({ page: 1, pageSize: 6, sort: "newest" }),
+      getPublicStats(),
+      getRecommendedOpportunities({ limit: 6 }),
+      getSuccessStories({ limit: 6 }),
+    ]);
 
   const featuredGrid = featured.slice(0, 3);
   const latestItems = latestResult.items;
@@ -322,6 +326,13 @@ export default async function HomePage() {
             )}
           </div>
         </section>
+
+        {/* Success Stories / Testimonials */}
+        {successStories.length > 0 && (
+          <div className="border-t border-border/70">
+            <SuccessStoriesSection stories={successStories} />
+          </div>
+        )}
 
         {/* Newsletter Subscription Band */}
         <section id="newsletter" className="scroll-mt-20 border-t border-border py-12 sm:py-20">

@@ -26,7 +26,10 @@ import {
 } from "@/types/database";
 import { SiteHeader } from "@/components/public/site-header";
 import { SiteFooter } from "@/components/public/site-footer";
-import { NotificationSettingsForm } from "@/components/public/notification-settings-form";
+import {
+  NotificationSettingsForm,
+  RecentEmailAlertsCard,
+} from "@/components/public/notification-settings-form";
 import { OpportunityCard } from "@/components/public/opportunity-card";
 import { DeadlineBadge } from "@/components/public/deadline-countdown";
 import { CategoryIcon } from "@/components/category-icon";
@@ -284,12 +287,10 @@ export default async function ProfilePage() {
             </div>
           </section>
 
-          {/* Main Grid */}
+          {/* Balanced 2-Column Grid + Full-Width Recent Email Alerts */}
           <div className="grid gap-6 lg:grid-cols-12">
-            {/* Left Column: Saved Opportunities + Notifications */}
-            <div className="space-y-6 lg:col-span-7">
-              {/* Saved Opportunities Preview */}
-              <section className="liquid-glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+            {/* Row 1 Left: Saved Opportunities Preview */}
+            <section className="liquid-glass-card flex flex-col justify-between rounded-3xl p-5 sm:p-6 space-y-4 lg:col-span-7">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary/12 text-primary">
@@ -356,7 +357,7 @@ export default async function ProfilePage() {
                     })}
                   </div>
                 ) : (
-                  <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border/80 bg-white/30 px-4 py-8 text-center dark:bg-[#0d1f38]/25">
+                  <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-border/80 bg-white/30 px-4 py-8 text-center dark:bg-[#0d1f38]/25">
                     <Bookmark
                       className="h-8 w-8 text-muted-foreground/60"
                       aria-hidden="true"
@@ -375,81 +376,66 @@ export default async function ProfilePage() {
                     </Button>
                   </div>
                 )}
-              </section>
+            </section>
 
-              {/* Notification Preferences */}
-              <div id="notifications" className="scroll-mt-24">
-                <NotificationSettingsForm
-                  initialEnabled={alertsOn}
-                  initialExpiringEnabled={
-                    profile.email_alert_expiring_enabled !== false
-                  }
-                  initialCategoryIds={profile.email_alert_categories ?? []}
-                  userEmail={session.email}
-                  categories={categories}
-                  recentLogs={recentLogs}
-                />
-              </div>
-            </div>
-
-            {/* Right Column: Subscription + Account Information */}
-            <div className="space-y-6 lg:col-span-5">
-              {/* Subscription Details */}
-              <section className="liquid-glass-card rounded-3xl p-5 sm:p-6 space-y-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={cn(
-                        "flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl",
-                        isSubscriptionActive
-                          ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                          : "bg-amber-500/15 text-amber-700 dark:text-amber-300"
-                      )}
-                    >
-                      {isSubscriptionActive ? (
-                        <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-                      ) : (
-                        <CreditCard className="h-5 w-5" aria-hidden="true" />
-                      )}
+            {/* Row 1 Right: Subscription Details */}
+            <section className="liquid-glass-card flex flex-col justify-between rounded-3xl p-5 sm:p-6 space-y-4 lg:col-span-5">
+                <div className="space-y-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={cn(
+                          "flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl",
+                          isSubscriptionActive
+                            ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                            : "bg-amber-500/15 text-amber-700 dark:text-amber-300"
+                        )}
+                      >
+                        {isSubscriptionActive ? (
+                          <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                        ) : (
+                          <CreditCard className="h-5 w-5" aria-hidden="true" />
+                        )}
+                      </div>
+                      <div>
+                        <h2 className="font-display text-lg font-bold text-foreground">
+                          Subscription
+                        </h2>
+                        <p className="text-xs text-muted-foreground">
+                          Access status &amp; plan details
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h2 className="font-display text-lg font-bold text-foreground">
-                        Subscription
-                      </h2>
-                      <p className="text-xs text-muted-foreground">
-                        Access status &amp; plan details
-                      </p>
-                    </div>
+                    <Badge variant={isSubscriptionActive ? "success" : "warning"}>
+                      {isSubscriptionActive ? "Active" : "Inactive"}
+                    </Badge>
                   </div>
-                  <Badge variant={isSubscriptionActive ? "success" : "warning"}>
-                    {isSubscriptionActive ? "Active" : "Inactive"}
-                  </Badge>
-                </div>
 
-                <div className="rounded-2xl border border-border/70 bg-white/50 p-4 text-sm dark:bg-[#0d1f38]/50 space-y-2">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="text-muted-foreground">Plan Status</span>
-                    <span className="font-semibold text-foreground">
-                      {subscription.statusLabel}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="text-muted-foreground">Member Type</span>
-                    <span className="font-semibold text-foreground">
-                      {roleDef.label}
-                    </span>
-                  </div>
-                  {profile.subscription_expires_at && !subscription.isFree && (
+                  <div className="rounded-2xl border border-border/70 bg-white/50 p-4 text-sm dark:bg-[#0d1f38]/50 space-y-2">
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="text-muted-foreground">Valid Until</span>
+                      <span className="text-muted-foreground">Plan Status</span>
                       <span className="font-semibold text-foreground">
-                        {formatDate(profile.subscription_expires_at, "long")}
+                        {subscription.statusLabel}
                       </span>
                     </div>
-                  )}
-                  <p className="border-t border-border/60 pt-2.5 text-xs leading-relaxed text-muted-foreground">
-                    {subscriptionSummary}
-                  </p>
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="text-muted-foreground">Member Type</span>
+                      <span className="font-semibold text-foreground">
+                        {roleDef.label}
+                      </span>
+                    </div>
+                    {profile.subscription_expires_at && !subscription.isFree && (
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="text-muted-foreground">Valid Until</span>
+                        <span className="font-semibold text-foreground">
+                          {formatDate(profile.subscription_expires_at, "long")}
+                        </span>
+                      </div>
+                    )}
+                    <p className="border-t border-border/60 pt-2.5 text-xs leading-relaxed text-muted-foreground">
+                      {subscriptionSummary}
+                    </p>
+                  </div>
                 </div>
 
                 <Button
@@ -467,10 +453,25 @@ export default async function ProfilePage() {
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
-              </section>
+            </section>
 
-              {/* Account Information */}
-              <section className="liquid-glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+            {/* Row 2 Left: Notification Preferences */}
+            <div id="notifications" className="scroll-mt-24 lg:col-span-7">
+              <NotificationSettingsForm
+                initialEnabled={alertsOn}
+                initialExpiringEnabled={
+                  profile.email_alert_expiring_enabled !== false
+                }
+                initialCategoryIds={profile.email_alert_categories ?? []}
+                userEmail={session.email}
+                categories={categories}
+                recentLogs={recentLogs}
+                showLogs={false}
+              />
+            </div>
+
+            {/* Row 2 Right: Account Information */}
+            <section className="liquid-glass-card flex h-full flex-col rounded-3xl p-5 sm:p-6 space-y-4 lg:col-span-5">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-sky-500/12 text-primary">
                     <UserIcon className="h-5 w-5" aria-hidden="true" />
@@ -516,7 +517,11 @@ export default async function ProfilePage() {
                     );
                   })}
                 </dl>
-              </section>
+            </section>
+
+            {/* Row 3 Full Width: Recent Email Alerts */}
+            <div className="lg:col-span-12">
+              <RecentEmailAlertsCard recentLogs={recentLogs} />
             </div>
           </div>
 

@@ -1,28 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
 
+// Keep route renders free of CSS transforms/stacking contexts so fixed headers,
+// bottom navigation bars, and portaled dropdowns stay pinned to the viewport.
 export default function Template({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <>{children}</>;
-  }
-
-  // Keep SSR initial opacity at 1 (initial={false}) so the page is never stuck
-  // blank/invisible during hydration, slow JS loads, or HMR reloads.
-  return (
-    <motion.div
-      key={pathname}
-      initial={false}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className="flex min-h-screen flex-col"
-    >
-      {children}
-    </motion.div>
-  );
+  return <>{children}</>;
 }

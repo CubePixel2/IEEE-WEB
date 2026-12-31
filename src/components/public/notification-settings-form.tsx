@@ -24,6 +24,67 @@ interface NotificationSettingsFormProps {
   userEmail: string;
   categories: Category[];
   recentLogs: EmailAlertLog[];
+  /** Hide inline logs when the parent layout renders RecentEmailAlertsCard separately. */
+  showLogs?: boolean;
+}
+
+export function RecentEmailAlertsCard({
+  recentLogs,
+}: {
+  recentLogs: EmailAlertLog[];
+}) {
+  return (
+    <div className="liquid-glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+      <div className="flex items-center gap-2">
+        <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
+        <h3 className="font-display text-sm font-bold text-foreground">
+          Recent Email Alerts
+        </h3>
+      </div>
+
+      {recentLogs.length === 0 ? (
+        <p className="rounded-2xl border border-dashed border-border/80 px-4 py-6 text-center text-xs text-muted-foreground">
+          No email alerts have been sent to your account yet.
+        </p>
+      ) : (
+        <ul className="divide-y divide-border/70">
+          {recentLogs.map((log) => (
+            <li
+              key={log.id}
+              className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0"
+            >
+              <div className="min-w-0">
+                <p className="truncate text-sm font-medium text-foreground">
+                  {log.subject}
+                </p>
+                <p className="text-[11px] text-muted-foreground">
+                  {log.alert_type === "expiring_soon"
+                    ? "Expiring Soon Reminder"
+                    : "New Opportunity Alert"}{" "}
+                  · {formatDate(log.sent_at, "long")}
+                </p>
+              </div>
+              <Badge
+                variant={
+                  log.status === "sent"
+                    ? "success"
+                    : log.status === "simulated"
+                      ? "warning"
+                      : "destructive"
+                }
+              >
+                {log.status === "sent"
+                  ? "Sent"
+                  : log.status === "simulated"
+                    ? "Queued"
+                    : "Failed"}
+              </Badge>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }
 
 export function NotificationSettingsForm({
@@ -33,6 +94,7 @@ export function NotificationSettingsForm({
   userEmail,
   categories,
   recentLogs,
+  showLogs = true,
 }: NotificationSettingsFormProps) {
   const [enabled, setEnabled] = React.useState(initialEnabled);
   const [expiringEnabled, setExpiringEnabled] = React.useState(initialExpiringEnabled);
@@ -91,10 +153,10 @@ export function NotificationSettingsForm({
   const allCategoriesSelected = selectedCategories.length === 0;
 
   return (
-    <div className="space-y-6">
+    <div className="h-full space-y-6">
       <form
         onSubmit={(e) => void handleSave(e)}
-        className="liquid-glass-card rounded-3xl p-5 sm:p-7 space-y-6"
+        className="liquid-glass-card flex h-full flex-col justify-between rounded-3xl p-5 sm:p-7 space-y-6"
       >
         <div className="flex items-start gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary/12 text-primary">
@@ -256,56 +318,7 @@ export function NotificationSettingsForm({
       </form>
 
       {/* Recent Alert Logs for this user */}
-      <div className="liquid-glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
-        <div className="flex items-center gap-2">
-          <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
-          <h3 className="font-display text-sm font-bold text-foreground">
-            Recent Email Alerts
-          </h3>
-        </div>
-
-        {recentLogs.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-border/80 px-4 py-6 text-center text-xs text-muted-foreground">
-            No email alerts have been sent to your account yet.
-          </p>
-        ) : (
-          <ul className="divide-y divide-border/70">
-            {recentLogs.map((log) => (
-              <li
-                key={log.id}
-                className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0"
-              >
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-foreground">
-                    {log.subject}
-                  </p>
-                  <p className="text-[11px] text-muted-foreground">
-                    {log.alert_type === "expiring_soon"
-                      ? "Expiring Soon Reminder"
-                      : "New Opportunity Alert"}{" "}
-                    · {formatDate(log.sent_at, "long")}
-                  </p>
-                </div>
-                <Badge
-                  variant={
-                    log.status === "sent"
-                      ? "success"
-                      : log.status === "simulated"
-                        ? "warning"
-                        : "destructive"
-                  }
-                >
-                  {log.status === "sent"
-                    ? "Sent"
-                    : log.status === "simulated"
-                      ? "Queued"
-                      : "Failed"}
-                </Badge>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+      {showLogs && <RecentEmailAlertsCard recentLogs={recentLogs} />}
     </div>
   );
 }

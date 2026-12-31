@@ -24,6 +24,7 @@ import {
   Bot,
   Settings,
   CreditCard,
+  Quote,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { ROLE_DEFINITIONS } from "@/lib/rbac";
@@ -69,6 +70,7 @@ export function AdminShell({ user, pendingCount, children }: AdminShellProps) {
       badge: pendingCount,
     },
     { label: "Opportunities", href: "/admin/opportunities", icon: Briefcase },
+    { label: "Success Stories", href: "/admin/stories", icon: Quote },
     { label: "Data Sources", href: "/admin/sources", icon: Globe },
     { label: "Subscribers", href: "/admin/subscribers", icon: Users },
     { label: "Users & Roles", href: "/admin/users", icon: UserCog },

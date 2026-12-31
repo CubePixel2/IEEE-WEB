@@ -227,7 +227,7 @@ export function HeaderAuthMenu({ mobile = false, onNavigate }: { mobile?: boolea
     "flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-foreground outline-none transition-colors hover:bg-primary/10 focus:bg-primary/10";
 
   return (
-    <DropdownMenuPrimitive.Root>
+    <DropdownMenuPrimitive.Root modal={false}>
       <DropdownMenuPrimitive.Trigger asChild>
         <button
           type="button"
@@ -245,7 +245,8 @@ export function HeaderAuthMenu({ mobile = false, onNavigate }: { mobile?: boolea
         <DropdownMenuPrimitive.Content
           align="end"
           sideOffset={8}
-          className="liquid-glass-modal z-50 w-56 rounded-2xl p-1.5 text-foreground shadow-xl"
+          collisionPadding={12}
+          className="liquid-glass-modal z-[60] w-56 rounded-2xl p-1.5 text-foreground shadow-xl"
         >
           <DropdownMenuPrimitive.Label className="px-2.5 py-2 font-normal">
             <p className="truncate text-sm font-semibold text-foreground">{user.fullName}</p>

@@ -5,7 +5,7 @@ import {
   type DeadlineFilter,
   type SortOption,
 } from "@/lib/search-filters";
-import type { Category, Opportunity } from "@/types/database";
+import type { Category, Opportunity, SuccessStory } from "@/types/database";
 
 export async function getCategories(): Promise<(Category & { count: number })[]> {
   const supabase = await createClient();
@@ -201,4 +201,27 @@ export async function getPublicStats() {
     categoriesCount: categoriesCount ?? 4,
     verifiedItems: sourcesHint ?? 0,
   };
+}
+
+export async function getSuccessStories(options: {
+  featuredOnly?: boolean;
+  limit?: number;
+} = {}): Promise<SuccessStory[]> {
+  const { featuredOnly = false, limit = 12 } = options;
+  const supabase = await createClient();
+  let query = supabase
+    .from("success_stories")
+    .select("*")
+    .eq("is_published", true)
+    .order("is_featured", { ascending: false })
+    .order("display_order", { ascending: true })
+    .order("created_at", { ascending: false })
+    .limit(limit);
+
+  if (featuredOnly) {
+    query = query.eq("is_featured", true);
+  }
+
+  const { data } = await query;
+  return (data ?? []) as SuccessStory[];
 }
