@@ -4,6 +4,7 @@ import { Toaster } from "sonner";
 import { GlobalAiWidget } from "@/components/ai/global-ai-widget";
 import { AosProvider } from "@/components/motion/aos-provider";
 import { BookmarksProvider } from "@/components/public/bookmarks-provider";
+import { PwaProvider } from "@/components/public/pwa-provider";
 import { LiquidGlassTabBar } from "@/components/public/liquid-glass-tab-bar";
 import "./globals.css";
 
@@ -21,12 +22,27 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  applicationName: "IEEE Kerala Hub",
   title: {
     default: "IEEE Opportunity & Information Hub — Kerala",
     template: "%s | IEEE Kerala Hub",
   },
   description:
     "Centralized, AI-assisted and human-verified platform for Kerala engineering students: IEEE & IEEE PES updates, emerging technologies, scholarships, and tech events.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "IEEE Hub",
+  },
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/icons/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   keywords: [
     "IEEE Kerala Section",
     "IEEE PES Kerala Chapter",
@@ -85,12 +101,14 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <BookmarksProvider>
-          {children}
-          <AosProvider />
-          <LiquidGlassTabBar />
-          <GlobalAiWidget />
-        </BookmarksProvider>
+        <PwaProvider>
+          <BookmarksProvider>
+            {children}
+            <AosProvider />
+            <LiquidGlassTabBar />
+            <GlobalAiWidget />
+          </BookmarksProvider>
+        </PwaProvider>
         <Toaster richColors position="bottom-right" closeButton />
       </body>
     </html>

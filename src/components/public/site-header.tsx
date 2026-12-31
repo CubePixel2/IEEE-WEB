@@ -13,6 +13,7 @@ import {
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { HeaderAuthMenu } from "@/components/public/header-auth-menu";
+import { InstallAppButton } from "@/components/public/pwa-provider";
 import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
@@ -290,6 +291,7 @@ export function SiteHeader() {
                       </nav>
 
                       <div className="space-y-2 border-t border-border pt-4">
+                        <InstallAppButton className="w-full justify-center" />
                         <HeaderAuthMenu mobile onNavigate={() => setMobileOpen(false)} />
                       </div>
                     </motion.div>
