@@ -13,7 +13,6 @@ import {
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { HeaderAuthMenu } from "@/components/public/header-auth-menu";
-import { InstallAppButton } from "@/components/public/pwa-provider";
 import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
@@ -187,12 +186,6 @@ export function SiteHeader() {
 
         {/* Right Actions */}
         <div className="relative z-10 flex shrink-0 items-center gap-2">
-          <InstallAppButton
-            label="Install"
-            iconOnlyOnMobile
-            className="liquid-glass-pill h-9 rounded-full px-2.5 sm:px-3 text-xs font-semibold text-[#004c78] hover:scale-[1.02] active:scale-[0.98] dark:text-sky-200"
-          />
-
           <ThemeToggle />
 
           <HeaderAuthMenu />
@@ -297,7 +290,6 @@ export function SiteHeader() {
                       </nav>
 
                       <div className="space-y-2 border-t border-border pt-4">
-                        <InstallAppButton className="w-full justify-center" />
                         <HeaderAuthMenu mobile onNavigate={() => setMobileOpen(false)} />
                       </div>
                     </motion.div>

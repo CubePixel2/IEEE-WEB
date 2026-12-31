@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Mail, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { InstallAppButton } from "@/components/public/pwa-provider";
 
 const CATEGORY_LINKS = [
   { href: "/category/ieee-pes-updates", label: "IEEE & IEEE PES Updates" },
@@ -124,7 +123,6 @@ export function SiteFooter() {
                   Subscribe to Weekly Digest
                 </Link>
               </Button>
-              <InstallAppButton className="w-full justify-center" />
             </div>
           </div>
         </div>
