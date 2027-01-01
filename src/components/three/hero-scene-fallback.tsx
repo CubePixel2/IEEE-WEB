@@ -70,38 +70,38 @@ export function HeroSceneFallback({ className }: { className?: string }) {
         {/* Ambient radial core bloom */}
         <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-[#00629B]/35 via-sky-400/25 to-emerald-400/30 blur-3xl" />
 
-        {/* Orbital Ring 1 — Electric Cyan (tilted 3D plane) */}
+        {/* Orbital Ring 1 — Electric Cyan (tilted 3D plane, GPU composited) */}
         <div
-          className="absolute inset-0"
-          style={{ transform: "rotateX(66deg) rotateY(18deg)", transformStyle: "preserve-3d" }}
+          className="absolute inset-0 will-change-transform"
+          style={{ transform: "rotateX(66deg) rotateY(18deg) translateZ(0)", transformStyle: "preserve-3d" }}
         >
-          <div className="h-full w-full rounded-full border-2 border-[#00629B]/45 dark:border-sky-400/55 shadow-[0_0_24px_rgba(56,189,248,0.28)] animate-[orbitSpin3D_14s_linear_infinite]">
+          <div className="h-full w-full rounded-full border-2 border-[#00629B]/45 dark:border-sky-400/55 shadow-[0_0_24px_rgba(56,189,248,0.28)] will-change-transform animate-[orbitSpin3D_14s_linear_infinite]">
             <span className="absolute -top-2 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-[#00629B] shadow-[0_0_14px_rgba(56,189,248,0.95)] dark:bg-sky-300" />
             <span className="absolute -bottom-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.85)]" />
           </div>
         </div>
 
-        {/* Orbital Ring 2 — PES Emerald (counter-tilted 3D plane) */}
+        {/* Orbital Ring 2 — PES Emerald (counter-tilted 3D plane, GPU composited) */}
         <div
-          className="absolute inset-5"
-          style={{ transform: "rotateX(62deg) rotateY(-42deg)", transformStyle: "preserve-3d" }}
+          className="absolute inset-5 will-change-transform"
+          style={{ transform: "rotateX(62deg) rotateY(-42deg) translateZ(0)", transformStyle: "preserve-3d" }}
         >
-          <div className="h-full w-full rounded-full border-[1.5px] border-emerald-500/55 dark:border-emerald-400/60 shadow-[0_0_20px_rgba(16,185,129,0.24)] animate-[orbitSpin3D_19s_linear_infinite_reverse]">
+          <div className="h-full w-full rounded-full border-[1.5px] border-emerald-500/55 dark:border-emerald-400/60 shadow-[0_0_20px_rgba(16,185,129,0.24)] will-change-transform animate-[orbitSpin3D_19s_linear_infinite_reverse]">
             <span className="absolute -bottom-2 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-emerald-500 shadow-[0_0_14px_rgba(16,185,129,0.95)] dark:bg-emerald-300" />
           </div>
         </div>
 
         {/* Orbital Ring 3 — Outer IEEE Blue Halo */}
         <div
-          className="absolute -inset-2"
-          style={{ transform: "rotateX(72deg) rotateZ(24deg)", transformStyle: "preserve-3d" }}
+          className="absolute -inset-2 will-change-transform"
+          style={{ transform: "rotateX(72deg) rotateZ(24deg) translateZ(0)", transformStyle: "preserve-3d" }}
         >
-          <div className="h-full w-full rounded-full border border-dashed border-[#00629B]/30 dark:border-sky-300/35 animate-[orbitSpin3D_28s_linear_infinite]" />
+          <div className="h-full w-full rounded-full border border-dashed border-[#00629B]/30 dark:border-sky-300/35 will-change-transform animate-[orbitSpin3D_28s_linear_infinite]" />
         </div>
 
-        {/* Floating 3D Geodesic Crystal Core */}
+        {/* Floating 3D Geodesic Crystal Core (no backdrop-blur inside animated 3D transform!) */}
         <div className="absolute inset-12 flex items-center justify-center sm:inset-16">
-          <div className="animate-crystal-3d flex h-full w-full items-center justify-center rounded-full border border-sky-400/35 bg-gradient-to-br from-[#00629B]/22 via-sky-400/12 to-emerald-400/18 shadow-[inset_0_1px_16px_rgba(56,189,248,0.25),0_0_32px_rgba(0,98,155,0.22)] backdrop-blur-xs">
+          <div className="animate-crystal-3d flex h-full w-full items-center justify-center rounded-full border border-sky-400/40 bg-[radial-gradient(circle_at_35%_30%,rgba(125,211,252,0.34),rgba(0,98,155,0.2)_52%,rgba(16,185,129,0.22))] shadow-[inset_0_1px_18px_rgba(56,189,248,0.28),0_0_32px_rgba(0,98,155,0.22)]">
             <svg
               viewBox="0 0 100 100"
               className="h-24 w-24 text-[#00629B]/85 dark:text-sky-300/90 sm:h-28 sm:w-28"

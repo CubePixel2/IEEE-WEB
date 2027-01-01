@@ -23,6 +23,30 @@ function useIsDarkMode(): boolean {
   return isDark;
 }
 
+/** Pause WebGL rendering cleanly whenever the backdrop is outside the viewport. */
+function useInViewport(ref: React.RefObject<Element | null>): boolean {
+  const [inView, setInView] = React.useState(false);
+
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) setInView(entry.isIntersecting);
+      },
+      { rootMargin: "150px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
+
+  return inView;
+}
+
 class SceneErrorBoundary extends React.Component<
   { fallback: React.ReactNode; children: React.ReactNode },
   { hasError: boolean }
@@ -68,10 +92,24 @@ function FloatingPoly({
 
     meshRef.current.rotation.x += dt * speed * 0.6;
     meshRef.current.rotation.y += dt * speed;
-    meshRef.current.position.y =
+
+    const targetY =
       position[1] + Math.sin(t * 0.9 + phase) * 0.22 + pointerRef.current.y * 0.18;
-    meshRef.current.position.x =
-      position[0] + pointerRef.current.x * 0.22;
+    const targetX = position[0] + pointerRef.current.x * 0.22;
+
+    // Frame-rate-independent damping eliminates pointer stair-stepping.
+    meshRef.current.position.y = THREE.MathUtils.damp(
+      meshRef.current.position.y,
+      targetY,
+      5.0,
+      dt
+    );
+    meshRef.current.position.x = THREE.MathUtils.damp(
+      meshRef.current.position.x,
+      targetX,
+      5.0,
+      dt
+    );
   });
 
   return (
@@ -79,8 +117,12 @@ function FloatingPoly({
       {geometry === "octa" && <octahedronGeometry args={[0.62, 0]} />}
       {geometry === "ico" && <icosahedronGeometry args={[0.58, 0]} />}
       {geometry === "dodeca" && <dodecahedronGeometry args={[0.56, 0]} />}
-      {geometry === "torus" && <torusGeometry args={[0.45, 0.14, isMedium ? 8 : 12, isMedium ? 20 : 32]} />}
-      {geometry === "knot" && <torusKnotGeometry args={[0.36, 0.11, isMedium ? 28 : 48, 8]} />}
+      {geometry === "torus" && (
+        <torusGeometry args={[0.45, 0.14, isMedium ? 8 : 12, isMedium ? 20 : 32]} />
+      )}
+      {geometry === "knot" && (
+        <torusKnotGeometry args={[0.36, 0.11, isMedium ? 28 : 48, 8]} />
+      )}
       <meshStandardMaterial
         color={color}
         wireframe
@@ -112,7 +154,6 @@ function CategoryAmbientGroup({
     { position: [2.65, -0.3, -1.1], color: isDark ? "#a78bfa" : "#6d28d9", geometry: "torus", speed: 0.36, phase: 3.5, scale: 0.96 },
     { position: [5.15, 0.2, -0.9], color: isDark ? "#fb7185" : "#be185d", geometry: "knot", speed: 0.26, phase: 4.8, scale: 0.9 },
   ];
-  // Medium tier renders 3 balanced geometric shapes for lighter GPU load.
   const shapes = isMedium ? [allShapes[0], allShapes[2], allShapes[3]] : allShapes;
 
   return (
@@ -149,6 +190,8 @@ export default function CategoryGridScene({
   reducedMotionOverride,
   onContextLost,
 }: CategoryGridSceneProps) {
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const inView = useInViewport(containerRef);
   const isDark = useIsDarkMode();
   const isMedium = quality === "medium";
   const [contextLost, setContextLost] = React.useState(false);
@@ -171,14 +214,25 @@ export default function CategoryGridScene({
   return (
     <SceneErrorBoundary fallback={null}>
       <div
+        ref={containerRef}
         aria-hidden="true"
-        className={cn("pointer-events-none select-none overflow-hidden", className)}
+        className={cn(
+          "pointer-events-none select-none overflow-hidden transform-gpu will-change-transform",
+          className
+        )}
       >
         <Canvas
           key={quality}
           camera={{ position: [0, 0, 5.2], fov: 46 }}
           dpr={isMedium ? [1, 1] : [1, 1.5]}
-          gl={{ alpha: true, antialias: !isMedium, powerPreference: "low-power" }}
+          frameloop={inView ? "always" : "never"}
+          gl={{
+            alpha: true,
+            antialias: !isMedium,
+            stencil: false,
+            depth: true,
+            powerPreference: isMedium ? "default" : "high-performance",
+          }}
           className="h-full w-full"
           onCreated={({ gl }) => {
             gl.domElement.addEventListener(

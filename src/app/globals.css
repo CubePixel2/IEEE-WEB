@@ -559,57 +559,61 @@ body {
 
 @keyframes floatSlow {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translate3d(0, -8px, 0);
   }
 }
 
 @keyframes orbitSpin3D {
   from {
-    transform: rotateZ(0deg);
+    transform: rotateZ(0deg) translateZ(0);
   }
   to {
-    transform: rotateZ(360deg);
+    transform: rotateZ(360deg) translateZ(0);
   }
 }
 
 @keyframes crystalFloat3D {
   0%, 100% {
-    transform: perspective(600px) rotateX(18deg) rotateY(-18deg) translateY(0px);
+    transform: perspective(600px) rotateX(18deg) rotateY(-18deg) translate3d(0, 0, 0);
   }
   50% {
-    transform: perspective(600px) rotateX(-12deg) rotateY(22deg) translateY(-10px);
+    transform: perspective(600px) rotateX(-12deg) rotateY(22deg) translate3d(0, -10px, 0);
   }
 }
 
 @keyframes starTwinkle {
   0%, 100% {
     opacity: 0.25;
-    transform: scale(0.85);
+    transform: scale3d(0.85, 0.85, 1);
   }
   50% {
     opacity: 0.95;
-    transform: scale(1.25);
+    transform: scale3d(1.25, 1.25, 1);
   }
 }
 
 .animate-float-slow {
   animation: floatSlow 7s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-float-delayed {
   animation: floatSlow 9s ease-in-out 1.5s infinite;
+  will-change: transform;
 }
 
 .animate-crystal-3d {
   animation: crystalFloat3D 9s ease-in-out infinite;
   transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .animate-twinkle {
   animation: starTwinkle 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 /* Mobile-only: keep cards inside horizontal snap carousels visible (AOS only tracks vertical scroll) */

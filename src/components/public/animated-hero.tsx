@@ -71,12 +71,12 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
       <motion.div
         aria-hidden="true"
         style={prefersReducedMotion ? undefined : { y: orbParallaxY }}
-        className="pointer-events-none absolute -top-28 right-[-4rem] h-[30rem] w-[30rem] rounded-full bg-[#00629B]/16 blur-3xl dark:bg-sky-500/18"
+        className="pointer-events-none absolute -top-28 right-[-4rem] h-[30rem] w-[30rem] transform-gpu will-change-transform rounded-full bg-[#00629B]/16 blur-3xl dark:bg-sky-500/18"
       />
       <motion.div
         aria-hidden="true"
         style={prefersReducedMotion ? undefined : { y: orbParallaxY }}
-        className="pointer-events-none absolute -bottom-16 left-[-3rem] h-80 w-80 rounded-full bg-emerald-500/12 blur-3xl dark:bg-emerald-400/12"
+        className="pointer-events-none absolute -bottom-16 left-[-3rem] h-80 w-80 transform-gpu will-change-transform rounded-full bg-emerald-500/12 blur-3xl dark:bg-emerald-400/12"
       />
 
       {/* Adaptive 3D background: full WebGL on capable desktops, lightweight CSS 3D crystal on mobile/low-end */}
