@@ -86,5 +86,5 @@ export function MarkdownContent({ content }: { content: string }) {
 
   flushList("list-end");
 
-  return <div className="space-y-1">{blocks}</div>;
+  return <div className="w-full min-w-0 space-y-1 break-words [overflow-wrap:anywhere] whitespace-normal">{blocks}</div>;
 }

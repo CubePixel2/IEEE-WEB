@@ -473,7 +473,7 @@ export function SiteHeader() {
                         }}
                         className="liquid-glass fixed inset-y-2 right-2 z-[70] flex w-[min(21rem,88vw)] flex-col rounded-3xl p-5 shadow-2xl focus:outline-none"
                       >
-                        <div className="flex items-center justify-between border-b border-border pb-4">
+                        <div className="flex shrink-0 items-center justify-between border-b border-border pb-3.5">
                           <div className="flex items-center gap-2.5">
                             <IeeeLogoMark className="h-8 w-8" />
                             <DialogPrimitive.Title className="font-display text-sm font-bold text-foreground">
@@ -491,66 +491,69 @@ export function SiteHeader() {
                           Browse opportunities, categories, stories, newsletter, and account settings.
                         </DialogPrimitive.Description>
 
-                        <nav
-                          className="mt-4 flex flex-1 flex-col gap-5 overflow-y-auto pr-1"
-                          aria-label="Mobile navigation"
-                        >
-                          <div className="space-y-1">
-                            <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                              Menu
-                            </p>
-                            {MOBILE_MAIN_LINKS.map((link) => {
-                              const active = isLinkActive(pathname, link.href);
-                              return (
-                                <Link
-                                  key={link.href}
-                                  href={link.href}
-                                  onClick={() => setMobileOpen(false)}
-                                  aria-current={active ? "page" : undefined}
-                                  className={cn(
-                                    "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
-                                    active
-                                      ? "bg-primary/10 text-primary dark:bg-primary/15"
-                                      : "text-foreground hover:bg-secondary"
-                                  )}
-                                >
-                                  {link.label}
-                                  <ArrowUpRight className="h-3.5 w-3.5 opacity-40" aria-hidden="true" />
-                                </Link>
-                              );
-                            })}
-                          </div>
+                        {/* Single smooth scrollable body keeping header fixed and preventing any clipping */}
+                        <div className="-mr-1 mt-3 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain pr-1 pb-6">
+                          <nav
+                            className="flex flex-col gap-4"
+                            aria-label="Mobile navigation"
+                          >
+                            <div className="space-y-0.5">
+                              <p className="px-3 pb-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                                Menu
+                              </p>
+                              {MOBILE_MAIN_LINKS.map((link) => {
+                                const active = isLinkActive(pathname, link.href);
+                                return (
+                                  <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    onClick={() => setMobileOpen(false)}
+                                    aria-current={active ? "page" : undefined}
+                                    className={cn(
+                                      "flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition-colors",
+                                      active
+                                        ? "bg-primary/10 text-primary dark:bg-primary/15"
+                                        : "text-foreground hover:bg-secondary"
+                                    )}
+                                  >
+                                    {link.label}
+                                    <ArrowUpRight className="h-3.5 w-3.5 opacity-40" aria-hidden="true" />
+                                  </Link>
+                                );
+                              })}
+                            </div>
 
-                          <div className="space-y-1">
-                            <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                              Tracks
-                            </p>
-                            {EXPLORE_ITEMS.slice(1).map((item) => {
-                              const Icon = item.icon;
-                              const active = isLinkActive(pathname, item.href);
-                              return (
-                                <Link
-                                  key={item.href}
-                                  href={item.href}
-                                  onClick={() => setMobileOpen(false)}
-                                  aria-current={active ? "page" : undefined}
-                                  className={cn(
-                                    "flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors",
-                                    active
-                                      ? "bg-primary/10 text-primary dark:bg-primary/15"
-                                      : "text-foreground/90 hover:bg-secondary"
-                                  )}
-                                >
-                                  <Icon className="h-4 w-4 shrink-0 opacity-75" aria-hidden="true" />
-                                  <span className="truncate">{item.label}</span>
-                                </Link>
-                              );
-                            })}
-                          </div>
-                        </nav>
+                            <div className="space-y-0.5">
+                              <p className="px-3 pb-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                                Tracks
+                              </p>
+                              {EXPLORE_ITEMS.slice(1).map((item) => {
+                                const Icon = item.icon;
+                                const active = isLinkActive(pathname, item.href);
+                                return (
+                                  <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    onClick={() => setMobileOpen(false)}
+                                    aria-current={active ? "page" : undefined}
+                                    className={cn(
+                                      "flex items-center gap-2.5 rounded-xl px-3 py-1.5 text-sm font-medium transition-colors",
+                                      active
+                                        ? "bg-primary/10 text-primary dark:bg-primary/15"
+                                        : "text-foreground/90 hover:bg-secondary"
+                                    )}
+                                  >
+                                    <Icon className="h-4 w-4 shrink-0 opacity-75" aria-hidden="true" />
+                                    <span className="truncate">{item.label}</span>
+                                  </Link>
+                                );
+                              })}
+                            </div>
+                          </nav>
 
-                        <div className="space-y-2 border-t border-border pt-4">
-                          <HeaderAuthMenu mobile onNavigate={() => setMobileOpen(false)} />
+                          <div className="border-t border-border pt-3.5">
+                            <HeaderAuthMenu mobile onNavigate={() => setMobileOpen(false)} />
+                          </div>
                         </div>
                       </motion.div>
                     </DialogPrimitive.Content>

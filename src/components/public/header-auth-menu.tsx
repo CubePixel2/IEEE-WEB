@@ -129,10 +129,12 @@ export function HeaderAuthMenu({ mobile = false, onNavigate }: { mobile?: boolea
     const canAdmin = user.role ? hasMinRole(user.role, "admin") : false;
     const canDev = user.role ? hasMinRole(user.role, "dev") : false;
 
+    const mobileBtnClass = "h-8 w-full justify-start gap-2 px-3 text-xs";
+
     return (
-      <div className="space-y-2">
-        <div className="flex items-center gap-2.5 rounded-xl bg-muted/60 px-3 py-2">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-bold uppercase text-primary">
+      <div className="space-y-1.5">
+        <div className="mb-2 flex items-center gap-2.5 rounded-xl bg-muted/60 px-3 py-2">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[11px] font-bold uppercase text-primary">
             {user.fullName.slice(0, 1)}
           </div>
           <div className="min-w-0">
@@ -140,50 +142,50 @@ export function HeaderAuthMenu({ mobile = false, onNavigate }: { mobile?: boolea
             <p className="truncate text-[11px] text-muted-foreground">{user.email}</p>
           </div>
         </div>
-        <Button asChild variant="outline" size="sm" className="w-full justify-start" onClick={onNavigate}>
+        <Button asChild variant="outline" size="sm" className={mobileBtnClass} onClick={onNavigate}>
           <Link href="/profile">
-            <UserIcon className="h-4 w-4" />
+            <UserIcon className="h-3.5 w-3.5" />
             My Profile
           </Link>
         </Button>
-        <Button asChild variant="outline" size="sm" className="w-full justify-start" onClick={onNavigate}>
+        <Button asChild variant="outline" size="sm" className={mobileBtnClass} onClick={onNavigate}>
           <Link href="/saved">
-            <Bookmark className="h-4 w-4" />
+            <Bookmark className="h-3.5 w-3.5" />
             Saved Opportunities
           </Link>
         </Button>
-        <Button asChild variant="outline" size="sm" className="w-full justify-start" onClick={onNavigate}>
+        <Button asChild variant="outline" size="sm" className={mobileBtnClass} onClick={onNavigate}>
           <Link href="/settings">
-            <Bell className="h-4 w-4" />
+            <Bell className="h-3.5 w-3.5" />
             Email Alerts
           </Link>
         </Button>
-        <Button asChild variant="outline" size="sm" className="w-full justify-start" onClick={onNavigate}>
+        <Button asChild variant="outline" size="sm" className={mobileBtnClass} onClick={onNavigate}>
           <Link href="/subscription">
-            <CreditCard className="h-4 w-4" />
+            <CreditCard className="h-3.5 w-3.5" />
             Subscription
           </Link>
         </Button>
         {canTech && (
-          <Button asChild variant="outline" size="sm" className="w-full justify-start" onClick={onNavigate}>
+          <Button asChild variant="outline" size="sm" className={mobileBtnClass} onClick={onNavigate}>
             <Link href="/portal/tech">
-              <Wrench className="h-4 w-4" />
+              <Wrench className="h-3.5 w-3.5" />
               Content Studio
             </Link>
           </Button>
         )}
         {canAdmin && (
-          <Button asChild variant="outline" size="sm" className="w-full justify-start" onClick={onNavigate}>
+          <Button asChild variant="outline" size="sm" className={mobileBtnClass} onClick={onNavigate}>
             <Link href="/admin">
-              <ShieldCheck className="h-4 w-4" />
+              <ShieldCheck className="h-3.5 w-3.5" />
               Admin Panel
             </Link>
           </Button>
         )}
         {canDev && (
-          <Button asChild variant="outline" size="sm" className="w-full justify-start" onClick={onNavigate}>
+          <Button asChild variant="outline" size="sm" className={mobileBtnClass} onClick={onNavigate}>
             <Link href="/dev">
-              <Terminal className="h-4 w-4" />
+              <Terminal className="h-3.5 w-3.5" />
               Dev Panel
             </Link>
           </Button>
@@ -192,11 +194,11 @@ export function HeaderAuthMenu({ mobile = false, onNavigate }: { mobile?: boolea
           type="button"
           variant="ghost"
           size="sm"
-          className="w-full justify-start text-muted-foreground hover:text-destructive"
+          className="mt-1 h-8 w-full justify-start gap-2 px-3 text-xs text-muted-foreground hover:text-destructive"
           onClick={handleSignOut}
           disabled={signingOut}
         >
-          {signingOut ? <Loader2 className="h-4 w-4 animate-spin" /> : <LogOut className="h-4 w-4" />}
+          {signingOut ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <LogOut className="h-3.5 w-3.5" />}
           Sign Out
         </Button>
       </div>

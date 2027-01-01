@@ -109,38 +109,38 @@ export default async function OpportunityDetailPage({
       <TrackCategoryView categorySlug={cat?.slug} />
       <SiteHeader />
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="w-full max-w-full flex-1 overflow-x-clip">
         {/* Top Hero Strip */}
-        <section className="border-b border-border bg-muted/30">
-          <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+        <section className="w-full border-b border-border bg-muted/30">
+          <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
             {/* Breadcrumb */}
             <nav
               aria-label="Breadcrumb"
-              className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground"
+              className="mb-6 flex w-full min-w-0 flex-wrap items-center gap-1.5 text-xs text-muted-foreground"
             >
               <Link href="/" className="hover:text-primary transition-colors">
                 Home
               </Link>
-              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {cat ? (
                 <>
                   <Link
                     href={`/category/${cat.slug}`}
-                    className="hover:text-primary transition-colors"
+                    className="hover:text-primary transition-colors max-w-full truncate"
                   >
                     {cat.name}
                   </Link>
-                  <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </>
               ) : (
                 <>
                   <Link href="/opportunities" className="hover:text-primary transition-colors">
                     Opportunities
                   </Link>
-                  <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </>
               )}
-              <span className="truncate max-w-[20rem] font-medium text-foreground">
+              <span className="min-w-0 max-w-full truncate font-medium text-foreground">
                 {opp.title}
               </span>
             </nav>
@@ -181,7 +181,7 @@ export default async function OpportunityDetailPage({
             </div>
 
             {/* Title */}
-            <h1 className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl">
+            <h1 className="mt-5 font-display text-2xl font-extrabold leading-tight tracking-tight text-foreground break-words [overflow-wrap:anywhere] sm:text-4xl">
               {opp.title}
             </h1>
 
@@ -231,31 +231,31 @@ export default async function OpportunityDetailPage({
         </section>
 
         {/* Body Content */}
-        <article className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-12">
+        <article className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+          <div className="grid w-full min-w-0 gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Main Column */}
-            <div className="lg:col-span-8 space-y-8">
+            <div className="w-full min-w-0 space-y-6 sm:space-y-8 lg:col-span-8">
               {/* Prominent Live Deadline Countdown */}
-              <DeadlineCountdownPanel deadline={opp.deadline} />
+              <DeadlineCountdownPanel deadline={opp.deadline} className="w-full min-w-0" />
 
               {/* Metadata Cards */}
               {infoCards.length > 0 && (
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid w-full min-w-0 gap-3 sm:grid-cols-2">
                   {infoCards.map((item) => {
                     const Icon = item.icon;
                     return (
                       <div
                         key={item.label}
-                        className="liquid-glass-card glow-border flex items-start gap-3 rounded-2xl p-4 transition-transform duration-200 hover:-translate-y-0.5"
+                        className="liquid-glass-card glow-border flex w-full min-w-0 items-start gap-3 rounded-2xl p-4 transition-transform duration-200 hover:-translate-y-0.5"
                       >
                         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                           <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                         </div>
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <p className="text-xs font-medium text-muted-foreground">
                             {item.label}
                           </p>
-                          <p className="mt-0.5 text-sm font-semibold text-foreground break-words">
+                          <p className="mt-0.5 text-sm font-semibold text-foreground break-words [overflow-wrap:anywhere] whitespace-normal">
                             {item.value}
                           </p>
                         </div>
@@ -266,22 +266,22 @@ export default async function OpportunityDetailPage({
               )}
 
               {/* Summary Callout */}
-              <div className="liquid-glass-panel rounded-2xl border-primary/25 p-5 dark:border-sky-400/25">
+              <div className="liquid-glass-panel w-full min-w-0 rounded-2xl border-primary/25 p-4 sm:p-5 dark:border-sky-400/25">
                 <p className="text-xs font-semibold uppercase tracking-wider text-primary">
                   Quick Summary
                 </p>
-                <p className="mt-2 text-[15px] leading-relaxed text-foreground">
+                <p className="mt-2 text-[15px] leading-relaxed text-foreground break-words [overflow-wrap:anywhere] whitespace-normal">
                   {opp.summary}
                 </p>
               </div>
 
               {/* Full Content (Subscription Gated) */}
               {access.canViewFull ? (
-                <div className="liquid-glass-panel rounded-2xl p-6 sm:p-8">
+                <div className="liquid-glass-panel w-full min-w-0 overflow-hidden rounded-2xl p-4 sm:p-8">
                   <h2 className="font-display text-lg font-bold tracking-tight text-foreground border-b border-border pb-3">
                     Full Details
                   </h2>
-                  <div className="mt-4">
+                  <div className="mt-4 w-full min-w-0">
                     <MarkdownContent content={opp.full_content || opp.summary} />
                   </div>
 
@@ -308,16 +308,16 @@ export default async function OpportunityDetailPage({
 
                   {/* Bottom Source CTA */}
                   {safeSourceUrl && (
-                    <div className="mt-8 flex flex-col gap-3 rounded-xl border border-border bg-muted/40 p-4 sm:flex-row sm:items-center sm:justify-between">
-                      <div className="min-w-0">
+                    <div className="mt-8 flex w-full min-w-0 flex-col gap-3 rounded-xl border border-border bg-muted/40 p-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="min-w-0 flex-1">
                         <p className="text-sm font-semibold text-foreground">
                           Ready to apply or learn more?
                         </p>
-                        <p className="text-xs text-muted-foreground truncate">
+                        <p className="text-xs text-muted-foreground break-words whitespace-normal sm:truncate">
                           Always confirm final dates and eligibility on the official announcement.
                         </p>
                       </div>
-                      <Button asChild size="sm" className="shrink-0">
+                      <Button asChild size="sm" className="w-full shrink-0 sm:w-auto">
                         <a href={safeSourceUrl} target="_blank" rel="noopener noreferrer">
                           Open Official Link
                           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -336,14 +336,14 @@ export default async function OpportunityDetailPage({
               )}
 
               {/* Direct Share Bar (always visible to all visitors) */}
-              <div className="liquid-glass-panel rounded-2xl px-5 py-3.5">
+              <div className="liquid-glass-panel w-full min-w-0 rounded-2xl px-4 py-3.5 sm:px-5">
                 <ShareOptionsBar title={opp.title} slug={opp.slug} />
               </div>
             </div>
 
             {/* Sidebar Mini Newsletter CTA */}
-            <aside className="lg:col-span-4 space-y-6">
-              <div className="liquid-glass-card sticky top-24 rounded-2xl p-5 space-y-4">
+            <aside className="w-full min-w-0 space-y-6 lg:col-span-4">
+              <div className="liquid-glass-card w-full min-w-0 rounded-2xl p-4 space-y-4 sm:p-5 lg:sticky lg:top-24">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <Mail className="h-4.5 w-4.5" aria-hidden="true" />

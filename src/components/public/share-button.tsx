@@ -146,10 +146,21 @@ export function ShareButton({
     setOpen(false);
   };
 
-  const handleTriggerClick = async (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleTriggerPointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    // Always prevent bubbling to parent OpportunityCard Link.
     e.stopPropagation();
+    // On mobile/touch with native share sheet, block Radix's pointer-down open
+    // so the dropdown never flashes behind the OS share sheet.
     if (isNativeSharePreferred()) {
       e.preventDefault();
+    }
+  };
+
+  const handleTriggerClick = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    // Prevent parent card Link navigation on both desktop and mobile.
+    e.preventDefault();
+    e.stopPropagation();
+    if (isNativeSharePreferred()) {
       const url = buildOpportunityUrl(slug);
       try {
         await navigator.share({
@@ -162,14 +173,13 @@ export function ShareButton({
         if (err instanceof DOMException && err.name === "AbortError") {
           return;
         }
-        // Fallback to popover menu if native share fails.
+        // Fallback to dropdown menu if native share fails unexpectedly.
         setOpen(true);
         return;
       }
     }
-    // On desktop let Radix handle dropdown toggle, but prevent parent card Link navigation.
-    e.preventDefault();
-    setOpen((prev) => !prev);
+    // On desktop, Radix DropdownMenu.Trigger already toggled open on pointerDown;
+    // do NOT call setOpen((prev) => !prev) here or it immediately closes the menu.
   };
 
   const triggerContent =
@@ -199,6 +209,7 @@ export function ShareButton({
       <DropdownMenu.Trigger asChild>
         <motion.button
           type="button"
+          onPointerDown={handleTriggerPointerDown}
           onClick={(e) => void handleTriggerClick(e)}
           whileHover={prefersReducedMotion ? undefined : { scale: variant === "icon" ? 1.08 : 1.02 }}
           whileTap={prefersReducedMotion ? undefined : { scale: 0.9 }}

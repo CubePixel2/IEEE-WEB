@@ -162,7 +162,7 @@ export function DeadlineCountdownPanel({
     <section
       aria-label="Application deadline countdown"
       className={cn(
-        "liquid-glass-card relative overflow-hidden rounded-2xl p-4 sm:p-5",
+        "liquid-glass-card relative w-full min-w-0 overflow-hidden rounded-2xl p-4 sm:p-5",
         isUrgent && "border-red-300/75 dark:border-red-400/35",
         isEndingSoon && "border-amber-300/70 dark:border-amber-400/30",
         className
@@ -227,13 +227,13 @@ export function DeadlineCountdownPanel({
         {!isExpired && (
           <div
             suppressHydrationWarning
-            className="grid grid-cols-4 gap-2 shrink-0 sm:gap-2.5"
+            className="grid w-full min-w-0 grid-cols-4 gap-1.5 sm:w-auto sm:shrink-0 sm:gap-2.5"
           >
             {units.map((unit) => (
               <div
                 key={unit.label}
                 className={cn(
-                  "flex min-w-[54px] flex-col items-center justify-center rounded-xl border px-2.5 py-2 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] sm:min-w-[62px]",
+                  "flex min-w-0 flex-col items-center justify-center rounded-xl border px-1.5 py-2 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] sm:min-w-[62px] sm:px-2.5",
                   tileClass
                 )}
               >
