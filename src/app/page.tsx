@@ -327,9 +327,9 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* Success Stories / Testimonials */}
+        {/* Success Stories / Testimonials — prominent social-proof band before newsletter */}
         {successStories.length > 0 && (
-          <div className="border-t border-border/70">
+          <div className="border-t border-border/70 bg-gradient-to-b from-[#00629B]/[0.05] via-emerald-500/[0.03] to-transparent dark:from-sky-500/[0.09] dark:via-emerald-500/[0.04]">
             <SuccessStoriesSection stories={successStories} />
           </div>
         )}
