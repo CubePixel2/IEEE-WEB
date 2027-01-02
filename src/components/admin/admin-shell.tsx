@@ -25,6 +25,7 @@ import {
   Settings,
   CreditCard,
   Quote,
+  BarChart3,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { ROLE_DEFINITIONS } from "@/lib/rbac";
@@ -63,6 +64,9 @@ export function AdminShell({ user, pendingCount, children }: AdminShellProps) {
 
   const navItems: NavItem[] = [
     { label: "Overview", href: "/admin", icon: LayoutDashboard, matchExact: true },
+    ...(user.role === "admin" || user.role === "dev"
+      ? [{ label: "Analytics", href: "/admin/analytics", icon: BarChart3 }]
+      : []),
     {
       label: "Verification Queue",
       href: "/admin/verification",

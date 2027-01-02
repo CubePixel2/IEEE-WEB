@@ -10,6 +10,7 @@ import {
   Users,
   XCircle,
   Settings,
+  BarChart3,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { ROLE_DEFINITIONS, ROLE_ORDER } from "@/lib/rbac";
@@ -120,6 +121,12 @@ export default async function DevPanelPage() {
                     <Link href="/admin/users">
                       <Users className="h-4 w-4" />
                       Manage Users &amp; Roles
+                    </Link>
+                  </Button>
+                  <Button asChild variant="outline">
+                    <Link href="/admin/analytics">
+                      <BarChart3 className="h-4 w-4" />
+                      Analytics
                     </Link>
                   </Button>
                   <Button asChild variant="outline">
