@@ -90,11 +90,11 @@ export function OpportunityCard({ opportunity, className, onBookmarkChange }: Op
       </div>
 
       {/* Title & Summary */}
-      <div className="mt-4 flex-1">
-        <h3 className="font-display text-base font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary line-clamp-2 sm:text-lg">
+      <div className="mt-3 flex-1 min-w-0 sm:mt-4">
+        <h3 className="font-display text-[15.5px] font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary line-clamp-2 sm:text-lg">
           {opportunity.title}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-2">
+        <p className="mt-1.5 text-[13.5px] leading-[1.55] text-muted-foreground line-clamp-2 sm:mt-2 sm:text-sm sm:leading-relaxed">
           {opportunity.summary}
         </p>
       </div>

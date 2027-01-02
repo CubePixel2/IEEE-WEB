@@ -151,7 +151,7 @@ export function FilterBar({
                 updateParams({ q: null });
               }}
               aria-label="Clear search query"
-              className="absolute right-14 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground hover:bg-secondary hover:text-foreground cursor-pointer"
+              className="absolute right-[3.75rem] top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground cursor-pointer sm:right-14 sm:p-1"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -160,7 +160,7 @@ export function FilterBar({
             type="submit"
             size="sm"
             variant="secondary"
-            className="absolute right-1.5 top-1/2 h-7 -translate-y-1/2 rounded-lg px-2.5 text-xs font-semibold"
+            className="absolute right-1.5 top-1/2 h-8 -translate-y-1/2 rounded-lg px-3 text-xs font-semibold sm:h-7 sm:px-2.5"
           >
             Go
           </Button>
@@ -183,7 +183,7 @@ export function FilterBar({
                     e.target.value === "all" ? null : (e.target.value as DeadlineFilter),
                 })
               }
-              className="h-10 w-full appearance-none rounded-xl border border-white/75 bg-white/65 pl-8.5 pr-8 text-xs font-semibold text-foreground shadow-xs backdrop-blur-md transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer sm:w-auto sm:text-sm dark:border-sky-300/20 dark:bg-[#0b1a30]/70 dark:hover:bg-[#112645]/85"
+              className="h-11 w-full appearance-none rounded-xl border border-white/75 bg-white/65 pl-8.5 pr-8 text-[13px] font-semibold text-foreground shadow-xs backdrop-blur-md transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer sm:h-10 sm:w-auto sm:text-sm dark:border-sky-300/20 dark:bg-[#0b1a30]/70 dark:hover:bg-[#112645]/85"
             >
               {DEADLINE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -212,7 +212,7 @@ export function FilterBar({
                     e.target.value === "newest" ? null : (e.target.value as SortOption),
                 })
               }
-              className="h-10 w-full appearance-none rounded-xl border border-white/75 bg-white/65 pl-8.5 pr-8 text-xs font-semibold text-foreground shadow-xs backdrop-blur-md transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer sm:w-auto sm:text-sm dark:border-sky-300/20 dark:bg-[#0b1a30]/70 dark:hover:bg-[#112645]/85"
+              className="h-11 w-full appearance-none rounded-xl border border-white/75 bg-white/65 pl-8.5 pr-8 text-[13px] font-semibold text-foreground shadow-xs backdrop-blur-md transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer sm:h-10 sm:w-auto sm:text-sm dark:border-sky-300/20 dark:bg-[#0b1a30]/70 dark:hover:bg-[#112645]/85"
             >
               {SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -239,7 +239,7 @@ export function FilterBar({
             type="button"
             onClick={() => updateParams({ category: null }, "/opportunities")}
             className={cn(
-              "shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer sm:py-1",
+              "shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer sm:px-3 sm:py-1",
               !currentCategory
                 ? "liquid-glass-cta border-primary text-white dark:text-[#051324]"
                 : "border-white/65 bg-white/55 text-muted-foreground hover:border-primary/40 hover:text-foreground dark:border-sky-300/15 dark:bg-[#0b1a30]/55"
@@ -255,7 +255,7 @@ export function FilterBar({
                 type="button"
                 onClick={() => updateParams({ category: cat.slug }, "/opportunities")}
                 className={cn(
-                  "inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer sm:py-1",
+                  "inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer sm:px-3 sm:py-1",
                   active
                     ? "liquid-glass-cta border-primary text-white dark:text-[#051324]"
                     : "border-white/65 bg-white/55 text-muted-foreground hover:border-primary/40 hover:text-foreground dark:border-sky-300/15 dark:bg-[#0b1a30]/55"

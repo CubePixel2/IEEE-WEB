@@ -125,7 +125,7 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
 
             <motion.p
               {...reveal(0.16, 18)}
-              className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg"
+              className="max-w-2xl text-[15px] leading-[1.6] text-muted-foreground sm:text-lg sm:leading-relaxed"
             >
               Stop chasing scattered WhatsApp forwards and missed deadlines. Discover
               human-verified IEEE &amp; PES updates, emerging tech briefs, scholarships,
@@ -274,8 +274,8 @@ export function AnimatedHero({ featured, stats }: AnimatedHeroProps) {
                           <h2 className="mt-2 font-display text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-primary line-clamp-2">
                             {item.title}
                           </h2>
-                          <div className="mt-2 flex items-center justify-between text-[11px] text-muted-foreground">
-                            <span className="inline-flex items-center gap-1 truncate">
+                          <div className="mt-2 flex min-w-0 items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                            <span className="inline-flex min-w-0 items-center gap-1 truncate">
                               <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
                               {item.location || item.organizer || "Kerala"}
                             </span>

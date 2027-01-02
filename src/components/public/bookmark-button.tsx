@@ -85,7 +85,7 @@ export function BookmarkButton({
       aria-label={saved ? "Remove bookmark" : "Save opportunity"}
       title={saved ? "Saved — click to remove" : "Save for later"}
       className={cn(
-        "relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 cursor-pointer",
+        "relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 cursor-pointer sm:h-8 sm:w-8",
         saved
           ? "border-primary/50 bg-primary/15 text-primary shadow-[0_4px_12px_-3px_rgba(0,98,155,0.35)] dark:border-sky-400/50 dark:bg-sky-500/25 dark:text-sky-200"
           : "border-white/75 bg-white/65 text-muted-foreground hover:border-primary/40 hover:text-primary dark:border-sky-300/20 dark:bg-[#0d1f38]/65",

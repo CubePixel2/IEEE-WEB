@@ -158,7 +158,7 @@ export function HomeSearchBar({ categories }: HomeSearchBarProps) {
 
   return (
     <div ref={containerRef} className="relative z-20 mx-auto max-w-5xl">
-      <div className="liquid-glass-panel glow-border rounded-3xl p-4 shadow-xl sm:p-5">
+      <div className="liquid-glass-panel glow-border rounded-3xl p-3.5 shadow-xl sm:p-5">
         {/* Search Input Row */}
         <form
           onSubmit={(e) => {
@@ -183,9 +183,9 @@ export function HomeSearchBar({ categories }: HomeSearchBarProps) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search IEEE updates, scholarships, events, colleges, skills…"
             aria-label="Search across all opportunities"
-            className="h-12 w-full rounded-2xl border border-white/75 bg-white/70 pl-11 pr-28 text-sm font-medium text-foreground placeholder:text-muted-foreground shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)] backdrop-blur-md transition-all focus:border-primary/50 focus:bg-white/95 focus:outline-none focus:ring-2 focus:ring-ring/40 sm:text-[15px] dark:border-sky-300/20 dark:bg-[#0b1a30]/75 dark:focus:border-sky-400/50 dark:focus:bg-[#0f2340]/90"
+            className="h-12 w-full rounded-2xl border border-white/75 bg-white/70 pl-11 pr-24 text-[14px] font-medium text-foreground placeholder:text-muted-foreground shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)] backdrop-blur-md transition-all focus:border-primary/50 focus:bg-white/95 focus:outline-none focus:ring-2 focus:ring-ring/40 sm:pr-28 sm:text-[15px] dark:border-sky-300/20 dark:bg-[#0b1a30]/75 dark:focus:border-sky-400/50 dark:focus:bg-[#0f2340]/90"
           />
-          <div className="absolute right-2 flex items-center gap-1.5">
+          <div className="absolute right-1.5 flex items-center gap-1 sm:right-2 sm:gap-1.5">
             {loading && <Loader2 className="h-4 w-4 animate-spin text-primary" />}
             {query && (
               <button
@@ -203,22 +203,22 @@ export function HomeSearchBar({ categories }: HomeSearchBarProps) {
             <Button
               type="submit"
               size="sm"
-              className="liquid-glass-cta h-8 rounded-xl px-3 text-xs font-semibold text-white dark:text-[#051324]"
+              className="liquid-glass-cta h-9 rounded-xl px-3 text-xs font-semibold text-white sm:h-8 dark:text-[#051324]"
             >
               Search
             </Button>
           </div>
         </form>
 
-        {/* Compact Filter Row */}
-        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        {/* Compact Filter Row — Category full-width + Deadline/Sort paired on mobile */}
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5">
           {/* Category */}
-          <div className="relative">
+          <div className="relative col-span-2 sm:col-span-1">
             <select
               aria-label="Filter by category"
               value={categorySlug}
               onChange={(e) => setCategorySlug(e.target.value)}
-              className="h-10 w-full appearance-none rounded-xl border border-white/70 bg-white/60 pl-3 pr-8 text-xs font-semibold text-foreground backdrop-blur-md transition-colors hover:bg-white/85 focus:outline-none focus:ring-2 focus:ring-ring/50 cursor-pointer dark:border-sky-300/18 dark:bg-[#0b1a30]/65 dark:hover:bg-[#112645]/80"
+              className="h-11 w-full appearance-none rounded-xl border border-white/70 bg-white/60 pl-3 pr-8 text-[13px] font-semibold text-foreground backdrop-blur-md transition-colors hover:bg-white/85 focus:outline-none focus:ring-2 focus:ring-ring/50 cursor-pointer sm:h-10 sm:text-xs dark:border-sky-300/18 dark:bg-[#0b1a30]/65 dark:hover:bg-[#112645]/80"
             >
               <option value="">All Categories</option>
               {categories.map((cat) => (
@@ -239,7 +239,7 @@ export function HomeSearchBar({ categories }: HomeSearchBarProps) {
               aria-label="Filter by deadline"
               value={deadline}
               onChange={(e) => setDeadline(e.target.value as DeadlineFilter)}
-              className="h-10 w-full appearance-none rounded-xl border border-white/70 bg-white/60 pl-3 pr-8 text-xs font-semibold text-foreground backdrop-blur-md transition-colors hover:bg-white/85 focus:outline-none focus:ring-2 focus:ring-ring/50 cursor-pointer dark:border-sky-300/18 dark:bg-[#0b1a30]/65 dark:hover:bg-[#112645]/80"
+              className="h-11 w-full appearance-none rounded-xl border border-white/70 bg-white/60 pl-3 pr-8 text-[13px] font-semibold text-foreground backdrop-blur-md transition-colors hover:bg-white/85 focus:outline-none focus:ring-2 focus:ring-ring/50 cursor-pointer sm:h-10 sm:text-xs dark:border-sky-300/18 dark:bg-[#0b1a30]/65 dark:hover:bg-[#112645]/80"
             >
               {DEADLINE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -259,7 +259,7 @@ export function HomeSearchBar({ categories }: HomeSearchBarProps) {
               aria-label="Sort opportunities"
               value={sort}
               onChange={(e) => setSort(e.target.value as SortOption)}
-              className="h-10 w-full appearance-none rounded-xl border border-white/70 bg-white/60 pl-3 pr-8 text-xs font-semibold text-foreground backdrop-blur-md transition-colors hover:bg-white/85 focus:outline-none focus:ring-2 focus:ring-ring/50 cursor-pointer dark:border-sky-300/18 dark:bg-[#0b1a30]/65 dark:hover:bg-[#112645]/80"
+              className="h-11 w-full appearance-none rounded-xl border border-white/70 bg-white/60 pl-3 pr-8 text-[13px] font-semibold text-foreground backdrop-blur-md transition-colors hover:bg-white/85 focus:outline-none focus:ring-2 focus:ring-ring/50 cursor-pointer sm:h-10 sm:text-xs dark:border-sky-300/18 dark:bg-[#0b1a30]/65 dark:hover:bg-[#112645]/80"
             >
               {SORT_OPTIONS.filter((o) => o.value !== "popular").map((opt) => (
                 <option key={opt.value} value={opt.value}>

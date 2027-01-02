@@ -218,7 +218,7 @@ export function ShareButton({
           className={cn(
             variant === "button"
               ? "liquid-glass-panel inline-flex h-10 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-foreground/85 transition-all duration-200 hover:border-primary/35 hover:text-primary cursor-pointer"
-              : "relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/75 bg-white/65 text-muted-foreground backdrop-blur-md transition-all duration-200 hover:border-primary/40 hover:text-primary dark:border-sky-300/20 dark:bg-[#0d1f38]/65 cursor-pointer",
+              : "relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/75 bg-white/65 text-muted-foreground backdrop-blur-md transition-all duration-200 hover:border-primary/40 hover:text-primary dark:border-sky-300/20 dark:bg-[#0d1f38]/65 cursor-pointer sm:h-8 sm:w-8",
             copied &&
               "border-emerald-400/50 bg-emerald-500/12 text-emerald-700 dark:border-emerald-400/40 dark:bg-emerald-500/20 dark:text-emerald-300",
             className
