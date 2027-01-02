@@ -21,15 +21,34 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const SITE_URL = (() => {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (raw) {
+    try {
+      return new URL(raw).toString().replace(/\/$/, "");
+    } catch {
+      // Fall back to canonical production domain
+    }
+  }
+  return "https://ieee-web.foggstar.workers.dev";
+})();
+
+const DEFAULT_TITLE = "IEEE Kerala Hub – Opportunity & Info Portal";
+const DEFAULT_DESCRIPTION =
+  "Discover human-verified IEEE & PES updates, scholarships, emerging tech briefs, internships, and campus events across Kerala.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   applicationName: "IEEE Kerala Hub",
   title: {
-    default: "IEEE Opportunity & Information Hub — Kerala",
+    default: DEFAULT_TITLE,
     template: "%s | IEEE Kerala Hub",
   },
-  description:
-    "Centralized, AI-assisted and human-verified platform for Kerala engineering students: IEEE & IEEE PES updates, emerging technologies, scholarships, and tech events.",
+  description: DEFAULT_DESCRIPTION,
   manifest: "/manifest.webmanifest",
+  alternates: {
+    canonical: "/",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
@@ -50,13 +69,30 @@ export const metadata: Metadata = {
     "Kerala hackathons",
     "Tech events Kerala",
     "Emerging technologies",
+    "Engineering internships Kerala",
   ],
   openGraph: {
-    title: "IEEE Opportunity & Information Hub — Kerala",
-    description:
-      "Verified IEEE & PES updates, scholarships, emerging tech news, and fests for students across Kerala.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    url: "/",
+    siteName: "IEEE Kerala Hub",
     type: "website",
     locale: "en_IN",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: DEFAULT_TITLE,
+        type: "image/png",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: ["/og-image.png"],
   },
 };
 

@@ -10,9 +10,27 @@ import { Button } from "@/components/ui/button";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Success Stories | IEEE Kerala Hub",
+  title: "Success Stories",
   description:
     "Hear from engineering students across Kerala who discovered scholarships, internships, grants, and events through the IEEE Opportunity & Information Hub.",
+  alternates: { canonical: "/success-stories" },
+  openGraph: {
+    title: "Success Stories | IEEE Kerala Hub",
+    description:
+      "Scholarships won, internships landed, hackathons conquered, and IEEE PES grants earned by students across Kerala.",
+    url: "/success-stories",
+    siteName: "IEEE Kerala Hub",
+    type: "website",
+    locale: "en_IN",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Success Stories – IEEE Kerala Hub", type: "image/png" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Success Stories | IEEE Kerala Hub",
+    description:
+      "Scholarships won, internships landed, hackathons conquered, and IEEE PES grants earned by students across Kerala.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default async function SuccessStoriesPage() {

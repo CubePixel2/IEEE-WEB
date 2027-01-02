@@ -49,14 +49,47 @@ export async function generateMetadata({
   const opp = await getOpportunityBySlug(slug);
   if (!opp) return { title: "Opportunity Not Found" };
 
+  const cleanSummary =
+    opp.summary.length > 160
+      ? `${opp.summary.slice(0, 157).trimEnd()}…`
+      : opp.summary;
+  const safeImageUrl = getSafeExternalUrl(opp.image_url);
+  const ogImages = safeImageUrl
+    ? [{ url: safeImageUrl, alt: opp.title }]
+    : [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: opp.title,
+          type: "image/png",
+        },
+      ];
+  const canonicalPath = `/opportunities/${opp.slug}`;
+
   return {
     title: opp.title,
-    description: opp.summary,
+    description: cleanSummary,
+    alternates: {
+      canonical: canonicalPath,
+    },
     openGraph: {
       title: opp.title,
-      description: opp.summary,
+      description: cleanSummary,
+      url: canonicalPath,
+      siteName: "IEEE Kerala Hub",
       type: "article",
+      locale: "en_IN",
       publishedTime: opp.published_at ?? undefined,
+      modifiedTime: opp.updated_at ?? undefined,
+      section: opp.categories?.name ?? undefined,
+      images: ogImages,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: opp.title,
+      description: cleanSummary,
+      images: [safeImageUrl ?? "/og-image.png"],
     },
   };
 }

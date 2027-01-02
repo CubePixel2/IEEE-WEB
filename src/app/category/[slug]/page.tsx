@@ -36,9 +36,36 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const categories = await getCategories();
   const cat = categories.find((c) => c.slug === slug);
   if (!cat) return { title: "Category Not Found" };
+  const canonicalPath = `/category/${cat.slug}`;
   return {
     title: cat.name,
     description: cat.description,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title: `${cat.name} | IEEE Kerala Hub`,
+      description: cat.description,
+      url: canonicalPath,
+      siteName: "IEEE Kerala Hub",
+      type: "website",
+      locale: "en_IN",
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: `${cat.name} – IEEE Kerala Hub`,
+          type: "image/png",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${cat.name} | IEEE Kerala Hub`,
+      description: cat.description,
+      images: ["/og-image.png"],
+    },
   };
 }
 

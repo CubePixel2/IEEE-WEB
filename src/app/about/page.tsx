@@ -19,9 +19,27 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = {
-  title: "About Us | IEEE Kerala Hub",
+  title: "About Us",
   description:
     "Learn about IEEE Kerala Hub — a student-driven platform connecting Kerala engineering students with IEEE opportunities, scholarships, events, and tech updates.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Us | IEEE Kerala Hub",
+    description:
+      "Meet the student-led team connecting Kerala engineering students with verified IEEE opportunities, scholarships, events, and tech updates.",
+    url: "/about",
+    siteName: "IEEE Kerala Hub",
+    type: "website",
+    locale: "en_IN",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "About IEEE Kerala Hub", type: "image/png" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Us | IEEE Kerala Hub",
+    description:
+      "Meet the student-led team connecting Kerala engineering students with verified IEEE opportunities, scholarships, events, and tech updates.",
+    images: ["/og-image.png"],
+  },
 };
 
 const MISSION_PILLARS = [
