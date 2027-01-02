@@ -10,6 +10,7 @@ import { FilterBar } from "@/components/public/filter-bar";
 import { OpportunityCard } from "@/components/public/opportunity-card";
 import { Pagination } from "@/components/public/pagination";
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/input";
 
 export const dynamic = "force-dynamic";
@@ -143,24 +144,27 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
               />
             </>
           ) : (
-            <div className="mt-10 rounded-2xl border border-dashed border-border bg-card p-12 text-center">
-              <SearchX
-                className="mx-auto h-10 w-10 text-muted-foreground/60"
-                aria-hidden="true"
+            <div className="mt-10">
+              <EmptyState
+                icon={SearchX}
+                title="No matching opportunities found"
+                description={
+                  hasFilters
+                    ? "Try broadening your search terms, adjusting the deadline filter, or clearing your active filters."
+                    : "There are no published opportunities available right now. Check back soon for fresh verified updates."
+                }
+                actions={
+                  hasFilters ? (
+                    <Button asChild variant="outline" className="liquid-glass-panel">
+                      <Link href="/opportunities">Clear all filters</Link>
+                    </Button>
+                  ) : (
+                    <Button asChild>
+                      <Link href="/newsletter">Get weekly updates</Link>
+                    </Button>
+                  )
+                }
               />
-              <h2 className="mt-4 font-display text-xl font-bold text-foreground">
-                No matching opportunities found
-              </h2>
-              <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-                {hasFilters
-                  ? "Try broadening your search terms, turning off \"Upcoming only\", or clearing your active filters."
-                  : "There are no published opportunities available right now. Check back soon!"}
-              </p>
-              {hasFilters && (
-                <Button asChild variant="outline" className="mt-6">
-                  <Link href="/opportunities">Clear filters</Link>
-                </Button>
-              )}
             </div>
           )}
         </section>

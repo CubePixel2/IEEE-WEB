@@ -15,6 +15,7 @@ import { Pagination } from "@/components/public/pagination";
 import { CategoryIcon } from "@/components/category-icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/input";
 
 export const dynamic = "force-dynamic";
@@ -193,29 +194,33 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
               />
             </>
           ) : (
-            <div className="mt-10 rounded-2xl border border-dashed border-border bg-card p-12 text-center">
-              <SearchX
-                className="mx-auto h-10 w-10 text-muted-foreground/60"
-                aria-hidden="true"
+            <div className="mt-10">
+              <EmptyState
+                icon={SearchX}
+                iconClassName={cn(style.badgeBg, style.accent)}
+                title={
+                  hasFilters
+                    ? `No items in ${category.name} match`
+                    : `No ${category.name} posted yet`
+                }
+                description={
+                  hasFilters
+                    ? "Adjust your search terms or deadline filter to see more verified listings in this track."
+                    : "New verified items for this track will appear here as soon as our editors approve them."
+                }
+                actions={
+                  <>
+                    {hasFilters && (
+                      <Button asChild variant="outline" className="liquid-glass-panel">
+                        <Link href={`/category/${category.slug}`}>Clear filters</Link>
+                      </Button>
+                    )}
+                    <Button asChild>
+                      <Link href="/opportunities">Browse all opportunities</Link>
+                    </Button>
+                  </>
+                }
               />
-              <h2 className="mt-4 font-display text-xl font-bold text-foreground">
-                No items in {category.name} match
-              </h2>
-              <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-                {hasFilters
-                  ? "Adjust your search or filters to see more verified listings in this track."
-                  : "New verified items for this category will appear here as soon as our editors approve them."}
-              </p>
-              <div className="mt-6 flex flex-wrap justify-center gap-3">
-                {hasFilters && (
-                  <Button asChild variant="outline">
-                    <Link href={`/category/${category.slug}`}>Clear filters</Link>
-                  </Button>
-                )}
-                <Button asChild>
-                  <Link href="/opportunities">Browse all opportunities</Link>
-                </Button>
-              </div>
             </div>
           )}
         </section>

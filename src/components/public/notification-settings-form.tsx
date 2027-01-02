@@ -43,9 +43,17 @@ export function RecentEmailAlertsCard({
       </div>
 
       {recentLogs.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-border/80 px-4 py-6 text-center text-xs text-muted-foreground">
-          No email alerts have been sent to your account yet.
-        </p>
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border/80 bg-white/30 px-4 py-8 text-center dark:bg-[#0d1f38]/25">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+            <Bell className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <p className="mt-3 text-sm font-semibold text-foreground">
+            No notifications yet
+          </p>
+          <p className="mt-1 max-w-sm text-xs text-muted-foreground">
+            Enable &ldquo;Receive email alerts&rdquo; above to get notified when new verified opportunities or expiring reminders arrive.
+          </p>
+        </div>
       ) : (
         <ul className="divide-y divide-border/70">
           {recentLogs.map((log) => (

@@ -92,7 +92,7 @@ export function LiquidGlassTabBar() {
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className="group relative z-10 flex min-w-0 flex-col items-center justify-center rounded-full py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group relative z-10 flex min-h-[46px] min-w-0 flex-col items-center justify-center rounded-full py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {active && (
                 <motion.span
