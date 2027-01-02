@@ -29,6 +29,7 @@ import { CATEGORY_STYLE_MAP, type Category, type Opportunity } from "@/types/dat
 import { CategoryIcon } from "@/components/category-icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { SearchResultsSkeleton } from "@/components/ui/skeletons";
 
 interface HomeSearchBarProps {
   categories: (Category & { count?: number })[];
@@ -358,7 +359,9 @@ export function HomeSearchBar({ categories }: HomeSearchBarProps) {
               </Link>
             </div>
 
-            {results.length > 0 ? (
+            {loading ? (
+              <SearchResultsSkeleton count={4} />
+            ) : results.length > 0 ? (
               <div className="grid gap-2.5 sm:grid-cols-2">
                 {results.map((item) => {
                   const style =

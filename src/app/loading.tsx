@@ -1,64 +1,80 @@
-import { Skeleton } from "@/components/ui/input";
+import {
+  OpportunityGridSkeleton,
+  ShimmerBlock,
+  SpotlightCardSkeleton,
+} from "@/components/ui/skeletons";
 
 export default function Loading() {
   return (
     <div className="min-h-screen bg-background bg-ieee-grid">
-      {/* Glass header skeleton */}
-      <div className="liquid-glass h-16 w-full border-x-0 border-t-0 px-4 sm:px-6 lg:px-8">
+      {/* Header placeholder */}
+      <div className="h-16 w-full px-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <Skeleton className="h-9 w-9 rounded-xl" />
+          <div className="flex items-center gap-2.5">
+            <ShimmerBlock className="h-9 w-9 rounded-[9px]" />
             <div className="space-y-1.5">
-              <Skeleton className="h-3.5 w-28" />
-              <Skeleton className="h-2.5 w-20" />
+              <ShimmerBlock className="h-3.5 w-28" />
+              <ShimmerBlock className="h-2.5 w-24" />
             </div>
           </div>
-          <div className="hidden items-center gap-3 lg:flex">
-            <Skeleton className="h-7 w-16 rounded-full" />
-            <Skeleton className="h-7 w-24 rounded-full" />
-            <Skeleton className="h-7 w-20 rounded-full" />
-            <Skeleton className="h-7 w-20 rounded-full" />
+          <div className="hidden items-center gap-2 rounded-full p-1 liquid-glass-capsule xl:flex">
+            <ShimmerBlock className="h-7 w-16 rounded-full" />
+            <ShimmerBlock className="h-7 w-20 rounded-full" />
+            <ShimmerBlock className="h-7 w-16 rounded-full" />
+            <ShimmerBlock className="h-7 w-20 rounded-full" />
+            <ShimmerBlock className="h-7 w-16 rounded-full" />
           </div>
           <div className="flex items-center gap-2">
-            <Skeleton className="h-9 w-9 rounded-full" />
-            <Skeleton className="h-9 w-24 rounded-full" />
+            <ShimmerBlock className="h-9 w-9 rounded-full" />
+            <ShimmerBlock className="h-9 w-24 rounded-full" />
           </div>
         </div>
       </div>
 
-      {/* Center orbital loading pulse */}
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-12">
-        <div className="flex flex-col items-center justify-center py-6 text-center">
-          <div className="relative flex h-14 w-14 items-center justify-center">
-            <span className="absolute inset-0 rounded-full border-2 border-[#00629B]/20 dark:border-sky-400/20" />
-            <span className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-[#00629B] border-r-emerald-500 dark:border-t-sky-400" />
-            <span className="h-3 w-3 animate-pulse rounded-full bg-[#00629B] dark:bg-sky-400" />
+      {/* Hero + Spotlight skeleton */}
+      <div className="mx-auto max-w-7xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14 lg:px-8">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="space-y-5 lg:col-span-7">
+            <ShimmerBlock className="h-7 w-64 max-w-full rounded-full" />
+            <div className="space-y-3">
+              <ShimmerBlock className="h-10 w-11/12 rounded-xl sm:h-12" />
+              <ShimmerBlock className="h-10 w-4/5 rounded-xl sm:h-12" />
+              <ShimmerBlock className="h-10 w-2/5 rounded-xl sm:h-12" />
+            </div>
+            <div className="space-y-2 pt-1">
+              <ShimmerBlock className="h-4 w-full max-w-xl" />
+              <ShimmerBlock className="h-4 w-3/4 max-w-lg" />
+            </div>
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+              <ShimmerBlock className="h-11 w-full rounded-xl sm:w-48" />
+              <ShimmerBlock className="h-11 w-full rounded-xl sm:w-40" />
+            </div>
           </div>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            Loading IEEE Kerala Hub
-          </p>
+
+          <div className="lg:col-span-5">
+            <SpotlightCardSkeleton />
+          </div>
         </div>
 
-        {/* Liquid glass skeleton cards */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 6 }).map((_, idx) => (
-            <div
-              key={idx}
-              className="liquid-glass-card rounded-2xl p-6 space-y-4"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <Skeleton className="h-5 w-24 rounded-full" />
-                <Skeleton className="h-5 w-16 rounded-full" />
-              </div>
-              <Skeleton className="h-5 w-5/6" />
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-2/3" />
-              <div className="flex items-center justify-between border-t border-border/60 pt-4">
-                <Skeleton className="h-3.5 w-28" />
-                <Skeleton className="h-3.5 w-16" />
-              </div>
+        {/* Search panel skeleton */}
+        <div className="mx-auto mt-10 max-w-5xl">
+          <div className="liquid-glass-panel space-y-3 rounded-3xl p-3.5 sm:p-5">
+            <ShimmerBlock className="h-12 w-full rounded-2xl" />
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5">
+              <ShimmerBlock className="col-span-2 h-11 rounded-xl sm:col-span-1 sm:h-10" />
+              <ShimmerBlock className="h-11 rounded-xl sm:h-10" />
+              <ShimmerBlock className="h-11 rounded-xl sm:h-10" />
             </div>
-          ))}
+          </div>
+        </div>
+
+        {/* Opportunity Cards skeleton */}
+        <div className="mt-12 space-y-6">
+          <div className="space-y-2">
+            <ShimmerBlock className="h-3.5 w-28" />
+            <ShimmerBlock className="h-8 w-64 max-w-full rounded-xl" />
+          </div>
+          <OpportunityGridSkeleton count={6} />
         </div>
       </div>
     </div>
