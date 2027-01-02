@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getStaffSession } from "@/lib/auth";
-import { hasMinRole } from "@/lib/rbac";
 import { createClient } from "@/lib/supabase/server";
 
 const uuidSchema = z.string().uuid("Invalid story ID.");
@@ -23,7 +22,7 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const staff = await getStaffSession();
-  if (!staff || !hasMinRole(staff.profile.role, "admin")) {
+  if (!staff) {
     return NextResponse.json({ error: "Forbidden." }, { status: 403 });
   }
 
@@ -64,7 +63,7 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const staff = await getStaffSession();
-  if (!staff || !hasMinRole(staff.profile.role, "admin")) {
+  if (!staff) {
     return NextResponse.json({ error: "Forbidden." }, { status: 403 });
   }
 

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { getStaffSession } from "@/lib/auth";
-import { hasMinRole } from "@/lib/rbac";
 import { createClient } from "@/lib/supabase/server";
 import type { SuccessStory } from "@/types/database";
 import { RequireStaffLayout } from "@/components/admin/require-staff-layout";
@@ -17,9 +15,6 @@ export default async function AdminStoriesPage() {
   const session = await getStaffSession();
   if (!session) {
     return <RequireStaffLayout>{null}</RequireStaffLayout>;
-  }
-  if (!hasMinRole(session.profile.role, "admin")) {
-    redirect("/portal/tech");
   }
 
   const supabase = await createClient();

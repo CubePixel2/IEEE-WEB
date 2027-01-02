@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getStaffSession } from "@/lib/auth";
-import { hasMinRole } from "@/lib/rbac";
 import { createClient } from "@/lib/supabase/server";
 
 const createStorySchema = z.object({
@@ -16,7 +15,7 @@ const createStorySchema = z.object({
 
 export async function GET() {
   const staff = await getStaffSession();
-  if (!staff || !hasMinRole(staff.profile.role, "admin")) {
+  if (!staff) {
     return NextResponse.json({ error: "Forbidden." }, { status: 403 });
   }
 
@@ -36,7 +35,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   const staff = await getStaffSession();
-  if (!staff || !hasMinRole(staff.profile.role, "admin")) {
+  if (!staff) {
     return NextResponse.json({ error: "Forbidden." }, { status: 403 });
   }
 

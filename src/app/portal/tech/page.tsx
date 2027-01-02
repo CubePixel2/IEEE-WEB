@@ -7,7 +7,7 @@ import { RoleGuard } from "@/components/portal/role-guard";
 import { TechStudio } from "@/components/portal/tech-studio";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/input";
-import type { Category, Opportunity, RoleAnnouncement } from "@/types/database";
+import type { Category, Opportunity, RoleAnnouncement, SuccessStory } from "@/types/database";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +20,7 @@ export default async function TechPortalPage() {
     <RoleGuard minRole="tech" nextPath="/portal/tech" pageTitle="Tech Content Studio">
       {async (session) => {
         const supabase = await createClient();
-        const [opportunitiesRes, categoriesRes, announcementsRes, instinctSettings] =
+        const [opportunitiesRes, categoriesRes, announcementsRes, storiesRes, instinctSettings] =
           await Promise.all([
             supabase
               .from("opportunities")
@@ -33,6 +33,12 @@ export default async function TechPortalPage() {
               .order("is_pinned", { ascending: false })
               .order("created_at", { ascending: false })
               .limit(20),
+            supabase
+              .from("success_stories")
+              .select("*")
+              .order("is_featured", { ascending: false })
+              .order("display_order", { ascending: true })
+              .order("created_at", { ascending: false }),
             getInstinctSettings(),
           ]);
 
@@ -60,6 +66,7 @@ export default async function TechPortalPage() {
                 initialOpportunities={(opportunitiesRes.data ?? []) as Opportunity[]}
                 categories={(categoriesRes.data ?? []) as Category[]}
                 initialAnnouncements={(announcementsRes.data ?? []) as RoleAnnouncement[]}
+                initialStories={(storiesRes.data ?? []) as SuccessStory[]}
                 userRole={session.profile.role}
                 instinctSettings={instinctSettings}
               />

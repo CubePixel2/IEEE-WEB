@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Briefcase, Loader2, Megaphone, Send, Sparkles } from "lucide-react";
+import { Briefcase, Loader2, Megaphone, Quote, Send, Sparkles } from "lucide-react";
 import { getRoleLevel, ROLE_DEFINITIONS, ROLE_ORDER } from "@/lib/rbac";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,15 +11,17 @@ import { Input, Textarea } from "@/components/ui/input";
 import { Label, Switch } from "@/components/ui/controls";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { OpportunitiesManager } from "@/components/admin/opportunities-manager";
+import { StoriesManager } from "@/components/admin/stories-manager";
 import { AnnouncementsFeed } from "@/components/portal/announcements-feed";
 import { InstinctAssistant } from "@/components/ai/instinct-assistant";
 import type { InstinctSettings } from "@/lib/instinct/config";
-import type { Category, Opportunity, RoleAnnouncement, UserRole } from "@/types/database";
+import type { Category, Opportunity, RoleAnnouncement, SuccessStory, UserRole } from "@/types/database";
 
 interface TechStudioProps {
   initialOpportunities: Opportunity[];
   categories: Category[];
   initialAnnouncements: RoleAnnouncement[];
+  initialStories: SuccessStory[];
   userRole: UserRole;
   instinctSettings?: InstinctSettings;
 }
@@ -31,6 +33,7 @@ export function TechStudio({
   initialOpportunities,
   categories,
   initialAnnouncements,
+  initialStories,
   userRole,
   instinctSettings,
 }: TechStudioProps) {
@@ -107,6 +110,10 @@ export function TechStudio({
           <Briefcase className="h-4 w-4" />
           Content Manager
         </TabsTrigger>
+        <TabsTrigger value="stories" className="gap-2">
+          <Quote className="h-4 w-4" />
+          Success Stories ({initialStories.length})
+        </TabsTrigger>
         <TabsTrigger value="announcements" className="gap-2">
           <Megaphone className="h-4 w-4" />
           Role Announcements ({announcements.length})
@@ -123,6 +130,10 @@ export function TechStudio({
           categories={categories}
           userRole={userRole}
         />
+      </TabsContent>
+
+      <TabsContent value="stories" className="mt-0">
+        <StoriesManager initialStories={initialStories} />
       </TabsContent>
 
       <TabsContent value="announcements" className="mt-0 space-y-6">
